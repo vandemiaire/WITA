@@ -3,7 +3,6 @@ local _, ns = ...
 -- Acronymes qui sont aussi des mots courants une fois écrits en minuscules
 -- ("de", "ce", "ah"...). Ils ne sont remplacés que s'ils sont écrits en
 -- MAJUSCULES ou avec la casse exacte du dictionnaire.
--- Les acronymes ajoutés par l'utilisateur (/wita add) ne sont pas concernés.
 ns.Ambiguous = {
     ["de"] = true, -- Disenchant / préposition française
     ["ce"] = true, -- Cutting Edge / déterminant français
@@ -15,4 +14,9 @@ ns.Ambiguous = {
     ["pm"] = true, -- Private Message / heure ("3 pm")
     ["ms"] = true, -- Milliseconds / Ms.
     ["bs"] = true, -- Blacksmithing / "bs"
+    ["bow"] = true, -- Bind on Warband / arc (anglais)
+    ["los"] = true, -- Line of Sight / article espagnol
+    ["rio"] = true, -- Raider.IO / rivière (espagnol, portugais)
+    ["hot"] = true, -- Heal over Time / chaud (anglais)
+    ["mop"] = true, -- Mists of Pandaria / serpillière (anglais)
 }

@@ -1,6 +1,6 @@
 # WITA — What Is This Acronym
 
-Addon World of Warcraft qui remplace les acronymes du chat par leur signification complète.
+Addon World of Warcraft pour le serveur **WoW Forever** (`## Interface: 16001`) qui remplace les acronymes du chat par leur signification complète.
 
 ```
 [Guilde] Bob: LFM HC, need DPS, PST
@@ -18,16 +18,32 @@ WITA/                        Dossier de l'addon (à placer dans Interface/AddOns
   Data/Ambiguous.lua         Acronymes remplacés seulement s'ils sont en MAJUSCULES
   Core.lua                   Initialisation, SavedVariables
   Expander.lua               Logique de remplacement
-  ChatFilter.lua             Branchement sur les canaux de chat
-  Commands.lua               Commandes /wita
+  ChatFilter.lua             Branchement sur les canaux de chat (par groupe)
+  Commands.lua               Commandes /wita, /wita on | off
+  Config.lua                 Page de configuration (Options > AddOns)
 ```
+
+## Configuration
+
+Options du jeu > **AddOns** > **WITA**, ou `/wita`.
+
+- Général : activer, colorer (carré de couleur cliquable pour choisir la teinte)
+- Affichage (liste déroulante) : `LFM (Looking For More)`, `LFM [Looking For More]` ou `Looking For More`
+- Langue : automatique, français, anglais
+- Canaux traités :
+  - **Canaux** : Général, Commerce, canaux perso, communautés
+  - **Dire / Crier** : dire, crier, emotes
+  - **Guilde** : guilde (y compris le maître de guilde) et officiers
+  - **Chuchoter** : chuchotements reçus/envoyés, Battle.net
+  - **Groupe et raid** : groupe, raid, avertissement de raid, instance, champ de bataille, chefs compris
+- Zone de test avec aperçu en direct
 
 ## Installation (dev)
 
 Créer un lien du dossier `WITA` vers le dossier AddOns du jeu (invite de commande admin) :
 
 ```bat
-mklink /J "C:\Program Files (x86)\World of Warcraft\_retail_\Interface\AddOns\WITA" "C:\Users\gschwarz\source\repos\WITA (What Is This Acronym)\WITA"
+mklink /J "<dossier WoW Forever>\Interface\AddOns\WITA" "C:\Users\gschwarz\source\repos\WITA (What Is This Acronym)\WITA"
 ```
 
 Puis `/reload` en jeu après chaque modification.
@@ -41,19 +57,12 @@ Puis `/reload` en jeu après chaque modification.
 
 ## Commandes
 
+Tous les autres réglages se font dans la page de configuration.
+
 | Commande | Effet |
 |---|---|
-| `/wita` | État + aide |
-| `/wita on` / `off` | Active / désactive |
-| `/wita mode replace` / `append` | `LFM` → `Looking For More` ou `LFM (Looking For More)` |
-| `/wita lang auto` / `fr` / `en` | Langue des significations |
-| `/wita color on` / `off` | Colore le texte remplacé |
-| `/wita add <acr> <signification>` | Ajoute / surcharge un acronyme |
-| `/wita remove <acr>` | Supprime un perso / désactive un défaut |
-| `/wita restore <acr>` | Réactive un acronyme par défaut |
-| `/wita list [texte]` | Recherche dans le dictionnaire |
-| `/wita test <message>` | Teste le remplacement |
-| `/wita reset` | Réinitialise la configuration |
+| `/wita` | Ouvre la page de configuration |
+| `/wita on` / `off` | Active / désactive l'addon |
 
 ## Règles de détection
 

@@ -1,24 +1,40 @@
 local _, ns = ...
 
-local CHAT_EVENTS = {
-    "CHAT_MSG_SAY",
-    "CHAT_MSG_YELL",
-    "CHAT_MSG_EMOTE",
-    "CHAT_MSG_WHISPER",
-    "CHAT_MSG_WHISPER_INFORM",
-    "CHAT_MSG_BN_WHISPER",
-    "CHAT_MSG_BN_WHISPER_INFORM",
-    "CHAT_MSG_PARTY",
-    "CHAT_MSG_PARTY_LEADER",
-    "CHAT_MSG_RAID",
-    "CHAT_MSG_RAID_LEADER",
-    "CHAT_MSG_RAID_WARNING",
-    "CHAT_MSG_INSTANCE_CHAT",
-    "CHAT_MSG_INSTANCE_CHAT_LEADER",
-    "CHAT_MSG_GUILD",
-    "CHAT_MSG_OFFICER",
-    "CHAT_MSG_CHANNEL",
-    "CHAT_MSG_COMMUNITIES_CHANNEL",
+-- Groupes de canaux affichés dans la configuration, dans l'ordre d'affichage.
+ns.CHANNEL_GROUPS = {
+    { key = "channel", label = "Canaux",           desc = "Général, Commerce, Recherche de groupe, canaux personnalisés, communautés" },
+    { key = "say",     label = "Dire / Crier",     desc = "Dire, Crier, Emotes" },
+    { key = "guild",   label = "Guilde",           desc = "Tous les messages de guilde (y compris le maître de guilde) et Officiers" },
+    { key = "whisper", label = "Chuchoter",        desc = "Chuchotements reçus et envoyés, y compris Battle.net" },
+    { key = "group",   label = "Groupe et raid",   desc = "Groupe, raid, avertissements de raid, instance, champ de bataille, y compris les chefs" },
+}
+
+-- Événement de chat -> groupe. Les événements absents du client sont sans effet.
+local EVENT_GROUP = {
+    CHAT_MSG_CHANNEL                = "channel",
+    CHAT_MSG_COMMUNITIES_CHANNEL    = "channel",
+
+    CHAT_MSG_SAY                    = "say",
+    CHAT_MSG_YELL                   = "say",
+    CHAT_MSG_EMOTE                  = "say",
+
+    CHAT_MSG_GUILD                  = "guild",
+    CHAT_MSG_OFFICER                = "guild",
+
+    CHAT_MSG_WHISPER                = "whisper",
+    CHAT_MSG_WHISPER_INFORM         = "whisper",
+    CHAT_MSG_BN_WHISPER             = "whisper",
+    CHAT_MSG_BN_WHISPER_INFORM      = "whisper",
+
+    CHAT_MSG_PARTY                  = "group",
+    CHAT_MSG_PARTY_LEADER           = "group",
+    CHAT_MSG_RAID                   = "group",
+    CHAT_MSG_RAID_LEADER            = "group",
+    CHAT_MSG_RAID_WARNING           = "group",
+    CHAT_MSG_INSTANCE_CHAT          = "group",
+    CHAT_MSG_INSTANCE_CHAT_LEADER   = "group",
+    CHAT_MSG_BATTLEGROUND           = "group",
+    CHAT_MSG_BATTLEGROUND_LEADER    = "group",
 }
 
 -- Le filtre est appelé une fois par fenêtre de chat affichant le message :
@@ -30,8 +46,10 @@ function ns:InvalidateCache()
 end
 
 local function Filter(self, event, msg, ...)
-    if not ns.db or not ns.db.enabled then return false end
-    -- Midnight : certains messages (en instance/combat) sont des "secret values"
+    local db = ns.db
+    if not db or not db.enabled then return false end
+    if not db.channels[EVENT_GROUP[event]] then return false end
+    -- Certains messages (en instance/combat) peuvent être des "secret values"
     -- illisibles par les addons. On les laisse passer tels quels.
     if issecretvalue and issecretvalue(msg) then return false end
     if type(msg) ~= "string" or msg == "" then return false end
@@ -54,7 +72,7 @@ function ns:RegisterChatFilters()
         self:Print("|cffff4444Impossible d'enregistrer le filtre de chat (API introuvable).|r")
         return
     end
-    for _, event in ipairs(CHAT_EVENTS) do
+    for event in pairs(EVENT_GROUP) do
         addFilter(event, Filter)
     end
 end

@@ -43,7 +43,7 @@ local function MakeSpecialPattern(acr)
     return pattern
 end
 
-local function AddEntry(acr, expansion, isCustom)
+local function AddEntry(acr, expansion)
     if acr:find("%p") then
         special[#special + 1] = { acr = acr, expansion = expansion, pattern = MakeSpecialPattern(acr) }
         return
@@ -51,7 +51,7 @@ local function AddEntry(acr, expansion, isCustom)
     exact[acr] = expansion
     exact[acr:upper()] = expansion
     local lw = acr:lower()
-    if isCustom or not ns.Ambiguous[lw] then
+    if not ns.Ambiguous[lw] then
         lower[lw] = expansion
     end
 end
@@ -61,14 +61,7 @@ function ns:RebuildLookup()
 
     local column = (self:GetLanguage() == "fr") and 2 or 3
     for _, entry in ipairs(self.Acronyms) do
-        if not self.db.disabled[entry[1]:lower()] then
-            AddEntry(entry[1], entry[column], false)
-        end
-    end
-
-    -- Les ajouts de l'utilisateur écrasent les valeurs par défaut
-    for acr, expansion in pairs(self.db.custom) do
-        AddEntry(acr, expansion, true)
+        AddEntry(entry[1], entry[column])
     end
 
     -- Les plus longs d'abord ("MM+" avant "M+")
@@ -90,14 +83,20 @@ end
 
 local function Format(original, expansion)
     local db = ns.db
+    -- Les parenthèses / crochets font partie du texte coloré
     local text = expansion
-    if db.color then
-        text = "|c" .. db.colorHex .. expansion .. "|r"
-    end
     if db.mode == "append" then
-        return original .. " (" .. text .. ")"
+        text = "(" .. expansion .. ")"
+    elseif db.mode == "brackets" then
+        text = "[" .. expansion .. "]"
     end
-    return text
+    if db.color then
+        text = "|c" .. db.colorHex .. text .. "|r"
+    end
+    if db.mode == "append" or db.mode == "brackets" then
+        return original .. " " .. text
+    end
+    return text -- "replace"
 end
 
 --- Remplace les acronymes d'un message par leur signification.

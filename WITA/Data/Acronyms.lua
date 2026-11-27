@@ -14,6 +14,7 @@ ns.Acronyms = {
     { "AQ", "Ahn'Qiraj", "Ahn'Qiraj" },
     { "ASAP", "Dès que possible", "As Soon As Possible" },
     { "ATM", "En ce moment", "At The Moment" },
+    { "BB", "Au revoir", "Bye bye" },
     { "BfA", "Battle for Azeroth", "Battle for Azeroth" },
     { "BG", "Champ de bataille", "Battleground" },
     { "BiS", "Meilleur objet par emplacement", "Best in Slot" },
