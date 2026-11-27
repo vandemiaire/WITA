@@ -1,0 +1,97 @@
+# WITA — What Is This Acronym
+
+*[Français plus bas](#français)*
+
+**LFM HC, need DPS, PST?** WITA translates the acronyms in your chat into their full meaning, so you never have to wonder what people are talking about again.
+
+```
+[Guild] Bob: LFM HC, need DPS, PST
+→ [Guild] Bob: LFM (Looking For More) HC (Heroic), need DPS (Damage Per Second), PST (Please Send Tell)
+```
+
+Made for the **WoW Forever** server.
+
+## Features
+
+- **166 common WoW acronyms** — LFM, BiS, AoE, CD, OOM, WTS, GG, BRB…
+- **Meanings in English or French** — automatic (client language) or forced
+- **3 display modes**
+  - `LFM (Looking For More)`
+  - `LFM [Looking For More]`
+  - `Looking For More` (translation only)
+- **Colored translations** — pick any color with the color picker (parentheses and brackets included)
+- **Choose which chats are translated**
+  - Channels (General, Trade, custom channels, communities)
+  - Say / Yell
+  - Guild (including officers)
+  - Whisper (including Battle.net)
+  - Party and raid (including leaders, raid warnings, instance and battleground)
+- **Live preview** in the settings page
+
+## Smart detection
+
+- **Whole words only**: `AFK` is translated, `AFKing` is not; `AH` is never found inside `CHAT`.
+- Works in UPPERCASE, lowercase and Capitalized (`LFM`, `lfm`, `Lfm`).
+- Acronyms that are also everyday words (`de`, `ce`, `ah`, `los`, `bow`, `hot`…) are only translated when written in UPPERCASE, so normal English, French and Spanish sentences are left alone.
+- Item and spell links, colors, URLs and raid markers are never modified.
+
+## Settings
+
+**Options → AddOns → WITA**, or type `/wita`.
+
+| Command | Effect |
+|---|---|
+| `/wita` | Open the settings page |
+| `/wita on` | Enable WITA |
+| `/wita off` | Disable WITA |
+
+Settings are saved per account and kept between sessions.
+
+---
+
+# Français
+
+**LFM HC, need DPS, PST ?** WITA traduit les acronymes du chat par leur signification complète. Fini de se demander de quoi parlent les autres joueurs !
+
+```
+[Guilde] Bob: LFM HC, need DPS, PST
+→ [Guilde] Bob: LFM (Recherche de joueurs supplémentaires) HC (Héroïque), need DPS (Dégâts par seconde), PST (Contacte-moi en privé)
+```
+
+Conçu pour le serveur **WoW Forever**.
+
+## Fonctionnalités
+
+- **166 acronymes courants de WoW** — LFM, BiS, AoE, CD, OOM, WTS, GG, BRB…
+- **Significations en français ou en anglais** — automatique (langue du client) ou au choix
+- **3 modes d'affichage**
+  - `LFM (Recherche de joueurs supplémentaires)`
+  - `LFM [Recherche de joueurs supplémentaires]`
+  - `Recherche de joueurs supplémentaires` (traduction seule)
+- **Traductions colorées** — couleur au choix avec le sélecteur (parenthèses et crochets compris)
+- **Choix des canaux traduits**
+  - Canaux (Général, Commerce, canaux personnalisés, communautés)
+  - Dire / Crier
+  - Guilde (officiers compris)
+  - Chuchoter (Battle.net compris)
+  - Groupe et raid (chefs, avertissements de raid, instance et champ de bataille compris)
+- **Aperçu en direct** dans la page de configuration
+
+## Détection intelligente
+
+- **Mots entiers uniquement** : `AFK` est traduit, `AFKing` non ; `AH` n'est jamais trouvé dans `CHAT`.
+- Fonctionne en MAJUSCULES, minuscules et avec une majuscule initiale (`LFM`, `lfm`, `Lfm`).
+- Les acronymes qui sont aussi des mots courants (`de`, `ce`, `ah`, `los`, `bow`, `hot`…) ne sont traduits qu'en MAJUSCULES : les phrases normales en français, anglais et espagnol ne sont pas touchées.
+- Les liens d'objets et de sorts, les couleurs, les URLs et les marqueurs de raid ne sont jamais modifiés.
+
+## Configuration
+
+**Options → AddOns → WITA**, ou tapez `/wita`.
+
+| Commande | Effet |
+|---|---|
+| `/wita` | Ouvre la page de configuration |
+| `/wita on` | Active WITA |
+| `/wita off` | Désactive WITA |
+
+Les réglages sont sauvegardés par compte et conservés entre les sessions.
