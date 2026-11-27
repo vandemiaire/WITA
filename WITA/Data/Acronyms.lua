@@ -1,5 +1,5 @@
 -- FICHIER GENERE AUTOMATIQUEMENT par tools/Build-Dictionary.ps1
--- Source : datas/wow_acronymes.csv - ne pas modifier a la main.
+-- Source : tools/wow_acronymes.csv - ne pas modifier a la main.
 -- Format : { acronyme, francais, anglais }
 local _, ns = ...
 
@@ -47,6 +47,7 @@ ns.Acronyms = {
     { "DF", "Dragonflight", "Dragonflight" },
     { "DH", "Chasseur de démons", "Demon Hunter" },
     { "DK", "Chevalier de la mort", "Death Knight" },
+    { "DKP", "Points de destruction draconique", "Dragon Kill Points" },
     { "DoT", "Dégâts sur la durée", "Damage over Time" },
     { "DPS", "Dégâts par seconde", "Damage Per Second" },
     { "DR", "Rendements décroissants", "Diminishing Returns" },
@@ -58,6 +59,7 @@ ns.Acronyms = {
     { "FYI", "Pour information", "For Your Information" },
     { "G2G", "Prêt à partir", "Good To Go" },
     { "GCD", "Temps de recharge global", "Global Cooldown" },
+    { "GDKP", "Butin aux enchères en or", "Gold Dragon Kill Points" },
     { "GG", "Bien joué", "Good Game" },
     { "GGWP", "Bien joué à tous", "Good Game Well Played" },
     { "GJ", "Bon travail", "Good Job" },
@@ -80,6 +82,7 @@ ns.Acronyms = {
     { "ilvl", "Niveau d'objet", "Item Level" },
     { "IMHO", "À mon humble avis", "In My Humble Opinion" },
     { "IMO", "À mon avis", "In My Opinion" },
+    { "INV", "Invite-moi", "Invite me" },
     { "IO", "Score mythique", "Mythic Rating" },
     { "IRL", "Dans la vraie vie", "In Real Life" },
     { "JC", "Joaillerie", "Jewelcrafting" },

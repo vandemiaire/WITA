@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Génère WITA/Data/Acronyms.lua à partir de datas/wow_acronymes.csv.
+    Génère WITA/Data/Acronyms.lua à partir de tools/wow_acronymes.csv.
 
 .DESCRIPTION
     Format du CSV (UTF-8, séparateur ';', sans en-tête) :
@@ -10,7 +10,7 @@
         powershell -ExecutionPolicy Bypass -File tools\Build-Dictionary.ps1
 #>
 param(
-    [string]$CsvPath = (Join-Path $PSScriptRoot '..\datas\wow_acronymes.csv'),
+    [string]$CsvPath = (Join-Path $PSScriptRoot 'wow_acronymes.csv'),
     [string]$OutPath = (Join-Path $PSScriptRoot '..\WITA\Data\Acronyms.lua')
 )
 
@@ -49,7 +49,7 @@ foreach ($line in $lines) {
 
 $header = @(
     '-- FICHIER GENERE AUTOMATIQUEMENT par tools/Build-Dictionary.ps1'
-    '-- Source : datas/wow_acronymes.csv - ne pas modifier a la main.'
+    '-- Source : tools/wow_acronymes.csv - ne pas modifier a la main.'
     '-- Format : { acronyme, francais, anglais }'
     'local _, ns = ...'
     ''

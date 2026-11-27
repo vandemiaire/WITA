@@ -10,7 +10,7 @@ Addon World of Warcraft pour le serveur **WoW Forever** (`## Interface: 16001`) 
 ## Structure
 
 ```
-datas/wow_acronymes.csv      Source du dictionnaire (ACRONYME;Français;English)
+tools/wow_acronymes.csv      Source du dictionnaire (ACRONYME;Français;English)
 tools/Build-Dictionary.ps1   Génère WITA/Data/Acronyms.lua depuis le CSV
 WITA/                        Dossier de l'addon (à placer dans Interface/AddOns)
   WITA.toc
@@ -52,7 +52,7 @@ Puis `/reload` en jeu après chaque modification.
 
 ## Mettre à jour le dictionnaire
 
-1. Éditer `datas/wow_acronymes.csv`
+1. Éditer `tools/wow_acronymes.csv`
 2. `powershell -ExecutionPolicy Bypass -File tools\Build-Dictionary.ps1`
 
 ## Commandes
