@@ -1,12 +1,13 @@
 local _, ns = ...
+local L = ns.L
 
 -- Groupes de canaux affichés dans la configuration, dans l'ordre d'affichage.
 ns.CHANNEL_GROUPS = {
-    { key = "channel", label = "Canaux",           desc = "Général, Commerce, Recherche de groupe, canaux personnalisés, communautés" },
-    { key = "say",     label = "Dire / Crier",     desc = "Dire, Crier, Emotes" },
-    { key = "guild",   label = "Guilde",           desc = "Tous les messages de guilde (y compris le maître de guilde) et Officiers" },
-    { key = "whisper", label = "Chuchoter",        desc = "Chuchotements reçus et envoyés, y compris Battle.net" },
-    { key = "group",   label = "Groupe et raid",   desc = "Groupe, raid, avertissements de raid, instance, champ de bataille, y compris les chefs" },
+    { key = "channel", label = L["Channels"],       desc = L["General, Trade, Looking for Group, custom channels, communities"] },
+    { key = "say",     label = L["Say / Yell"],     desc = L["Say, Yell, Emotes"] },
+    { key = "guild",   label = L["Guild"],          desc = L["All guild messages (including guild master) and Officer"] },
+    { key = "whisper", label = L["Whisper"],        desc = L["Received and sent whispers, including Battle.net"] },
+    { key = "group",   label = L["Party and raid"], desc = L["Party, raid, raid warnings, instance, battleground, including leaders"] },
 }
 
 -- Événement de chat -> groupe. Les événements absents du client sont sans effet.
@@ -69,7 +70,7 @@ function ns:RegisterChatFilters()
     local addFilter = ChatFrame_AddMessageEventFilter
         or (ChatFrameUtil and ChatFrameUtil.AddMessageEventFilter)
     if not addFilter then
-        self:Print("|cffff4444Impossible d'enregistrer le filtre de chat (API introuvable).|r")
+        self:Print("|cffff4444" .. L["Unable to register the chat filter (API not found)."] .. "|r")
         return
     end
     for event in pairs(EVENT_GROUP) do

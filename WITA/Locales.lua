@@ -1,0 +1,51 @@
+local _, ns = ...
+
+-- Traductions de l'interface. Les clés sont les textes anglais : une
+-- traduction manquante s'affiche donc en anglais au lieu de provoquer une
+-- erreur. Pour ajouter une langue, ajouter un bloc "if locale == ...".
+local L = setmetatable({}, { __index = function(_, key) return key end })
+ns.L = L
+
+local locale = GetLocale()
+
+if locale == "frFR" then
+    -- Config.lua
+    L["Replaces chat acronyms with their full meaning."] = "Remplace les acronymes du chat par leur signification."
+    L["General"] = "Général"
+    L["Enable WITA"] = "Activer WITA"
+    L["Turns acronym replacement on or off."] = "Active ou désactive le remplacement des acronymes."
+    L["Color replaced text"] = "Colorer le texte remplacé"
+    L["Shows meanings in a different color."] = "Affiche les significations dans une autre couleur."
+    L["Translated text color"] = "Couleur du texte traduit"
+    L["Click to choose the color of translations."] = "Cliquer pour choisir la couleur des traductions."
+    L["Translation display:"] = "Affichage des traductions :"
+    L["Meaning language"] = "Langue des significations"
+    L["Automatic (client language)"] = "Automatique (langue du client)"
+    L["Processed channels"] = "Canaux traités"
+    L["Test"] = "Tester"
+    L["Unable to add the configuration page to the AddOns menu."] = "Impossible d'ajouter la page de configuration au menu AddOns."
+    L["Settings are in Options > AddOns > WITA."] = "Les réglages sont dans Options > AddOns > WITA."
+
+    -- Core.lua (modes d'affichage)
+    L["Acronym + (translation)"] = "Acronyme + (traduction)"
+    L["Acronym + [translation]"] = "Acronyme + [traduction]"
+    L["Translation only"] = "Traduction seule"
+
+    -- ChatFilter.lua (groupes de canaux)
+    L["Channels"] = "Canaux"
+    L["General, Trade, Looking for Group, custom channels, communities"] = "Général, Commerce, Recherche de groupe, canaux personnalisés, communautés"
+    L["Say / Yell"] = "Dire / Crier"
+    L["Say, Yell, Emotes"] = "Dire, Crier, Emotes"
+    L["Guild"] = "Guilde"
+    L["All guild messages (including guild master) and Officer"] = "Tous les messages de guilde (y compris le maître de guilde) et Officiers"
+    L["Whisper"] = "Chuchoter"
+    L["Received and sent whispers, including Battle.net"] = "Chuchotements reçus et envoyés, y compris Battle.net"
+    L["Party and raid"] = "Groupe et raid"
+    L["Party, raid, raid warnings, instance, battleground, including leaders"] = "Groupe, raid, avertissements de raid, instance, champ de bataille, y compris les chefs"
+    L["Unable to register the chat filter (API not found)."] = "Impossible d'enregistrer le filtre de chat (API introuvable)."
+
+    -- Commands.lua
+    L["Addon enabled"] = "Addon activé"
+    L["Addon disabled"] = "Addon désactivé"
+    L["Usage: /wita (settings) | /wita on | /wita off"] = "Usage : /wita (configuration) | /wita on | /wita off"
+end

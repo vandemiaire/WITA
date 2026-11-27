@@ -8,7 +8,7 @@ ns.DEFAULTS = {
     mode     = "replace",   -- voir ns.DISPLAY_MODES
     lang     = "auto",      -- "auto" (selon le client), "fr" ou "en"
     color    = true,        -- colorer le texte remplacé
-    colorHex = "ff66ccff",  -- couleur AARRGGBB
+    colorHex = "ffc0c0c0",  -- couleur AARRGGBB (gris clair)
     channels = {            -- groupes de canaux de chat traités (voir ChatFilter.lua)
         channel = true,     -- Canaux (Général, Commerce, canaux perso...)
         say     = true,     -- Dire / Crier
@@ -20,9 +20,9 @@ ns.DEFAULTS = {
 
 -- Modes d'affichage, dans l'ordre de la liste déroulante de la configuration.
 ns.DISPLAY_MODES = {
-    { value = "append",   label = "Acronyme + (traduction)", example = "LFM (Looking For More)" },
-    { value = "brackets", label = "Acronyme + [traduction]", example = "LFM [Looking For More]" },
-    { value = "replace",  label = "Traduction seule",        example = "Looking For More" },
+    { value = "append",   label = ns.L["Acronym + (translation)"], example = "LFM (Looking For More)" },
+    { value = "brackets", label = ns.L["Acronym + [translation]"], example = "LFM [Looking For More]" },
+    { value = "replace",  label = ns.L["Translation only"],        example = "Looking For More" },
 }
 
 function ns:GetDisplayMode(value)

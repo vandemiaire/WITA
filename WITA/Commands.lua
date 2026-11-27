@@ -1,4 +1,5 @@
 local _, ns = ...
+local L = ns.L
 
 -- /wita       : ouvre la page de configuration (Options > AddOns > WITA)
 -- /wita on    : active l'addon
@@ -8,7 +9,11 @@ local function SetEnabled(value)
     ns.db.enabled = value
     ns:InvalidateCache()
     ns:RefreshConfig()
-    ns:Print("Addon " .. (value and "|cff44ff44activé|r" or "|cffff4444désactivé|r"))
+    if value then
+        ns:Print("|cff44ff44" .. L["Addon enabled"] .. "|r")
+    else
+        ns:Print("|cffff4444" .. L["Addon disabled"] .. "|r")
+    end
 end
 
 SLASH_WITA1 = "/wita"
@@ -21,6 +26,6 @@ SlashCmdList.WITA = function(input)
     elseif cmd == "" then
         ns:OpenConfig()
     else
-        ns:Print("Usage : /wita (configuration) | /wita on | /wita off")
+        ns:Print(L["Usage: /wita (settings) | /wita on | /wita off"])
     end
 end

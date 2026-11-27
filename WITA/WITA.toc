@@ -8,6 +8,7 @@
 ## IconTexture: Interface\Icons\INV_Misc_Book_09
 ## SavedVariables: WITA_DB
 
+Locales.lua
 Data\Acronyms.lua
 Data\Ambiguous.lua
 Core.lua

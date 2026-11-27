@@ -1,4 +1,5 @@
 local ADDON_NAME, ns = ...
+local L = ns.L
 
 -- Page de configuration, intégrée dans Options > AddOns
 -- (API Settings, ou InterfaceOptions sur les clients plus anciens).
@@ -53,10 +54,10 @@ local function CreateCheckbox(parent, label, tooltip, getter, setter)
     return cb
 end
 
--- Couleurs : ns.db.colorHex est au format AARRGGBB ("ff66ccff").
+-- Couleurs : ns.db.colorHex est au format AARRGGBB ("ffc0c0c0").
 local function HexToRGB(hex)
     local r, g, b = (hex or ""):match("^%x%x(%x%x)(%x%x)(%x%x)$")
-    if not r then return 0.4, 0.8, 1 end
+    if not r then return HexToRGB(ns.DEFAULTS.colorHex) end
     return tonumber(r, 16) / 255, tonumber(g, 16) / 255, tonumber(b, 16) / 255
 end
 
@@ -152,7 +153,7 @@ local function CreateModeDropdown(parent)
 
     local label = container:CreateFontString(nil, "ARTWORK", "GameFontHighlight")
     label:SetPoint("TOPLEFT", 0, 0)
-    label:SetText("Affichage des traductions :")
+    label:SetText(L["Translation display:"])
 
     local dropdown
     if MenuUtil and pcall(function()
@@ -201,23 +202,23 @@ local function BuildContents(panel)
 
     local subtitle = panel:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
     subtitle:SetPoint("TOPLEFT", title, "BOTTOMLEFT", 0, -6)
-    subtitle:SetText("Version " .. GetVersion() .. " - Remplace les acronymes du chat par leur signification.")
+    subtitle:SetText("Version " .. GetVersion() .. " - " .. L["Replaces chat acronyms with their full meaning."])
 
     -- Général ---------------------------------------------------------------
-    local general = CreateHeader(panel, "Général", subtitle, -20)
+    local general = CreateHeader(panel, L["General"], subtitle, -20)
 
-    local enabled = CreateCheckbox(panel, "Activer WITA", "Active ou désactive le remplacement des acronymes.",
+    local enabled = CreateCheckbox(panel, L["Enable WITA"], L["Turns acronym replacement on or off."],
         function() return ns.db.enabled end,
         function(v) ns.db.enabled = v; Changed() end)
     enabled:SetPoint("TOPLEFT", general, "BOTTOMLEFT", -2, -8)
 
-    local color = CreateCheckbox(panel, "Colorer le texte remplacé", "Affiche les significations dans une autre couleur.",
+    local color = CreateCheckbox(panel, L["Color replaced text"], L["Shows meanings in a different color."],
         function() return ns.db.color end,
         function(v) ns.db.color = v; Changed() end)
     color:SetPoint("TOPLEFT", enabled, "BOTTOMLEFT", 0, -4)
 
-    local swatch = CreateColorSwatch(panel, "Couleur du texte traduit",
-        "Cliquer pour choisir la couleur des traductions.",
+    local swatch = CreateColorSwatch(panel, L["Translated text color"],
+        L["Click to choose the color of translations."],
         function() return HexToRGB(ns.db.colorHex) end,
         function(r, g, b) ns.db.colorHex = RGBToHex(r, g, b); Changed() end,
         function() return ns.db.color end)
@@ -229,10 +230,10 @@ local function BuildContents(panel)
     -- Langue (boutons exclusifs), colonne de droite ---------------------------
     local langHeader = panel:CreateFontString(nil, "ARTWORK", "GameFontNormalLarge")
     langHeader:SetPoint("TOPLEFT", general, "TOPLEFT", 320, 0)
-    langHeader:SetText("Langue des significations")
+    langHeader:SetText(L["Meaning language"])
 
     local langs = {
-        { value = "auto", label = "Automatique (langue du client)" },
+        { value = "auto", label = L["Automatic (client language)"] },
         { value = "fr",   label = "Français" },
         { value = "en",   label = "English" },
     }
@@ -250,7 +251,7 @@ local function BuildContents(panel)
     end
 
     -- Canaux ----------------------------------------------------------------
-    local channelsHeader = CreateHeader(panel, "Canaux traités", display, -12)
+    local channelsHeader = CreateHeader(panel, L["Processed channels"], display, -12)
 
     previous = channelsHeader
     for i, group in ipairs(ns.CHANNEL_GROUPS) do
@@ -266,7 +267,7 @@ local function BuildContents(panel)
     end
 
     -- Test ------------------------------------------------------------------
-    local testHeader = CreateHeader(panel, "Tester", previous)
+    local testHeader = CreateHeader(panel, L["Test"], previous)
 
     local input = CreateFrame("EditBox", nil, panel, "InputBoxTemplate")
     input:SetSize(400, 22)
@@ -312,7 +313,7 @@ function ns:CreateConfigPanel()
     elseif InterfaceOptions_AddCategory then
         InterfaceOptions_AddCategory(panel)
     else
-        ns:Print("|cffff4444Impossible d'ajouter la page de configuration au menu AddOns.|r")
+        ns:Print("|cffff4444" .. L["Unable to add the configuration page to the AddOns menu."] .. "|r")
     end
 end
 
@@ -325,6 +326,6 @@ function ns:OpenConfig()
         InterfaceOptionsFrame_OpenToCategory(self.configPanel)
         InterfaceOptionsFrame_OpenToCategory(self.configPanel)
     else
-        self:Print("Les réglages sont dans Options > AddOns > WITA.")
+        self:Print(L["Settings are in Options > AddOns > WITA."])
     end
 end
