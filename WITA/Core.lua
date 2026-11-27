@@ -1,8 +1,26 @@
+-- ============================================================================
+-- Core.lua : le cœur de l'addon
+-- Réglages par défaut, chargement de la sauvegarde, et démarrage de l'addon
+-- quand WoW a fini de le charger.
+-- ============================================================================
+
+-- Quand WoW charge un fichier de l'addon, il lui passe deux valeurs, que l'on
+-- récupère avec "..." :
+--   ADDON_NAME : le nom du dossier de l'addon ("WITA")
+--   ns         : une table vide, LA MÊME pour tous les fichiers de l'addon.
+-- "ns" (namespace, espace de noms) sert de boîte commune : ce qu'un fichier y
+-- range, les fichiers chargés ensuite peuvent le lire. Ça évite de créer des
+-- variables globales, visibles par tous les autres addons.
 local ADDON_NAME, ns = ...
 
--- Exposé globalement pour le débogage (/dump WITA.db)
+-- Exception volontaire : on rend "ns" accessible globalement sous le nom WITA,
+-- pour pouvoir l'inspecter en jeu avec la commande /dump WITA.db
+-- (_G est la table qui contient toutes les variables globales de Lua.)
 _G.WITA = ns
 
+-- Valeurs par défaut des réglages. Elles servent à la première installation,
+-- et pour compléter la sauvegarde quand une nouvelle version ajoute un réglage
+-- (voir MergeDefaults plus bas).
 ns.DEFAULTS = {
     enabled  = true,
     mode     = "replace",   -- voir ns.DISPLAY_MODES
@@ -19,25 +37,44 @@ ns.DEFAULTS = {
 }
 
 -- Modes d'affichage, dans l'ordre de la liste déroulante de la configuration.
+-- C'est une liste (table indexée 1, 2, 3...) de petites tables :
+--   value   : ce qui est enregistré dans la sauvegarde
+--   label   : le nom affiché, traduit via ns.L (voir Locales.lua)
+--   example : un aperçu affiché en gris à côté du nom
 ns.DISPLAY_MODES = {
     { value = "append",   label = ns.L["Acronym + (translation)"], example = "LFM (Looking For More)" },
     { value = "brackets", label = ns.L["Acronym + [translation]"], example = "LFM [Looking For More]" },
     { value = "replace",  label = ns.L["Translation only"],        example = "Looking For More" },
 }
 
+-- Renvoie la description d'un mode à partir de sa valeur ("append"...).
+-- "function ns:Nom()" avec deux-points est un raccourci Lua : la fonction
+-- reçoit automatiquement un paramètre caché "self", qui vaut ici "ns".
+-- ipairs parcourt une liste dans l'ordre : "_" reçoit la position (ignorée),
+-- "mode" reçoit l'élément.
 function ns:GetDisplayMode(value)
     for _, mode in ipairs(self.DISPLAY_MODES) do
         if mode.value == value then return mode end
     end
+    -- Pas trouvé : la fonction se termine sans "return", elle renvoie donc nil.
 end
 
+-- Affiche un message dans le chat, précédé de "WITA:" en bleu.
+-- "|cffRRGGBB ... |r" est le codage couleur de WoW : |c commence une couleur
+-- (ff = opacité, puis rouge, vert, bleu en hexadécimal), |r revient à la
+-- couleur normale. Les "..." transmettent tous les arguments reçus à print.
 function ns:Print(...)
     print("|cff66ccffWITA|r:", ...)
 end
 
+-- Langue des significations : "fr" ou "en".
+-- "a and b or c" est l'équivalent Lua de "si a alors b sinon c".
+-- "self.db and self.db.lang" évite une erreur si la sauvegarde n'est pas
+-- encore chargée (self.db vaut alors nil).
 function ns:GetLanguage()
     local lang = self.db and self.db.lang or "auto"
     if lang == "auto" then
+        -- GetLocale() est fourni par WoW : "frFR", "enUS", "deDE"...
         return GetLocale() == "frFR" and "fr" or "en"
     end
     return lang
@@ -45,11 +82,20 @@ end
 
 -- Complète "target" avec les valeurs par défaut manquantes, y compris dans
 -- les sous-tables (ex. une nouvelle clé dans "channels" après une mise à jour).
+-- Les réglages déjà présents ne sont jamais écrasés.
+-- "local function" : la fonction n'est visible que dans ce fichier.
 local function MergeDefaults(target, defaults)
+    -- pairs parcourt toutes les paires clé/valeur d'une table (sans ordre).
     for key, value in pairs(defaults) do
         if target[key] == nil then
+            -- Réglage absent : on prend la valeur par défaut. Pour une table,
+            -- on en fait une copie (CopyTable est fourni par WoW), sinon la
+            -- sauvegarde et ns.DEFAULTS partageraient la même table et
+            -- modifier l'une modifierait l'autre.
             target[key] = type(value) == "table" and CopyTable(value) or value
         elseif type(value) == "table" and type(target[key]) == "table" then
+            -- Sous-table déjà présente : on la complète à son tour
+            -- (la fonction s'appelle elle-même, c'est de la récursivité).
             MergeDefaults(target[key], value)
         end
     end
@@ -58,23 +104,34 @@ end
 -- Clés d'anciennes versions, supprimées de la sauvegarde.
 local OBSOLETE_KEYS = { "custom", "disabled" }
 
+-- Charge les réglages enregistrés.
+-- WITA_DB est déclarée dans WITA.toc (## SavedVariables: WITA_DB) : WoW
+-- l'enregistre sur le disque à la déconnexion et la recharge à la connexion.
+-- À la toute première utilisation, elle n'existe pas encore (nil).
 function ns:InitDB()
-    WITA_DB = WITA_DB or {}
+    WITA_DB = WITA_DB or {}            -- crée une table vide si besoin
     for _, key in ipairs(OBSOLETE_KEYS) do
-        WITA_DB[key] = nil
+        WITA_DB[key] = nil             -- mettre nil supprime la clé
     end
     MergeDefaults(WITA_DB, self.DEFAULTS)
-    self.db = WITA_DB
+    self.db = WITA_DB                  -- raccourci utilisé partout : ns.db
 end
 
+-- Démarrage de l'addon.
+-- Dans WoW, on réagit aux "événements" du jeu à l'aide d'un cadre (Frame),
+-- même invisible. ADDON_LOADED est déclenché chaque fois qu'un addon a fini
+-- de charger ses fichiers ET sa sauvegarde. Avant cet événement, WITA_DB
+-- n'est pas encore disponible : c'est pour ça qu'on attend.
 local frame = CreateFrame("Frame")
 frame:RegisterEvent("ADDON_LOADED")
 frame:SetScript("OnEvent", function(self, event, name)
+    -- L'événement arrive pour TOUS les addons : on ignore ceux des autres.
     if name ~= ADDON_NAME then return end
+    -- Plus besoin d'être prévenu ensuite.
     self:UnregisterEvent("ADDON_LOADED")
 
-    ns:InitDB()
-    ns:RebuildLookup()
-    ns:RegisterChatFilters()
-    ns:CreateConfigPanel()
+    ns:InitDB()               -- réglages (ci-dessus)
+    ns:RebuildLookup()        -- dictionnaire d'acronymes (Expander.lua)
+    ns:RegisterChatFilters()  -- interception du chat (ChatFilter.lua)
+    ns:CreateConfigPanel()    -- page de configuration (Config.lua)
 end)

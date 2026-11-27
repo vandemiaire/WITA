@@ -1,13 +1,35 @@
+-- ============================================================================
+-- Locales.lua : les traductions de l'interface
+-- Chargé en premier (voir WITA.toc), car tous les autres fichiers utilisent
+-- ns.L dès leur chargement.
+--
+-- Utilisation dans les autres fichiers :
+--   local L = ns.L
+--   header:SetText(L["General"])   -- affiche "Général" sur un client français
+-- ============================================================================
+
+-- Voir Core.lua pour l'explication de "..." et de "ns".
 local _, ns = ...
 
 -- Traductions de l'interface. Les clés sont les textes anglais : une
 -- traduction manquante s'affiche donc en anglais au lieu de provoquer une
 -- erreur. Pour ajouter une langue, ajouter un bloc "if locale == ...".
+--
+-- Comment ça marche : setmetatable attache à la table une "métatable", qui
+-- modifie son comportement. Normalement, lire une clé absente d'une table
+-- renvoie nil. Avec __index, Lua appelle à la place notre fonction, qui
+-- renvoie simplement la clé elle-même. Ainsi :
+--   L["Guild"] renvoie "Guilde" si la traduction a été définie plus bas,
+--   et "Guild" sinon.
+-- (Le "_" est le paramètre "table", qu'on n'utilise pas.)
 local L = setmetatable({}, { __index = function(_, key) return key end })
-ns.L = L
+ns.L = L  -- rangé dans ns pour être accessible aux autres fichiers
 
+-- GetLocale() est fourni par WoW : "frFR", "enUS", "deDE", "esES"...
 local locale = GetLocale()
 
+-- Sur un client français, on remplit la table. Sur tout autre client, elle
+-- reste vide et chaque texte s'affiche en anglais (grâce à __index).
 if locale == "frFR" then
     -- Config.lua
     L["Replaces chat acronyms with their full meaning."] = "Remplace les acronymes du chat par leur signification."
