@@ -1,0 +1,16 @@
+## Interface: 120001
+## Title: WITA - What Is This Acronym
+## Notes: Replaces acronyms in chat with their full meaning.
+## Notes-frFR: Remplace les acronymes du chat par leur signification complète.
+## Author: gschwarz
+## Version: 0.1.0
+## Category: Chat
+## IconTexture: Interface\Icons\INV_Misc_Book_09
+## SavedVariables: WITA_DB
+
+Data\Acronyms.lua
+Data\Ambiguous.lua
+Core.lua
+Expander.lua
+ChatFilter.lua
+Commands.lua
