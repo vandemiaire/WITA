@@ -42,10 +42,10 @@ ns.DEFAULTS = {
 --   label   : le nom affiché, traduit via ns.L (voir Locales.lua)
 --   example : un aperçu affiché en gris à côté du nom
 ns.DISPLAY_MODES = {
-    { value = "append",   label = ns.L["Acronym + (translation)"], example = "LFM (Looking For More)" },
-    { value = "brackets", label = ns.L["Acronym + [translation]"], example = "LFM [Looking For More]" },
-    { value = "reverse",  label = ns.L["Translation + (acronym)"], example = "Looking For More (LFM)" },
-    { value = "replace",  label = ns.L["Translation only"],        example = "Looking For More" },
+    { value = "append",   label = ns.L["Acronym + (translation)"], example = "LFM (Looking for more)" },
+    { value = "brackets", label = ns.L["Acronym + [translation]"], example = "LFM [Looking for more]" },
+    { value = "reverse",  label = ns.L["Translation + (acronym)"], example = "Looking for more (LFM)" },
+    { value = "replace",  label = ns.L["Translation only"],        example = "Looking for more" },
 }
 
 -- Renvoie la description d'un mode à partir de sa valeur ("append"...).

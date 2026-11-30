@@ -48,7 +48,7 @@ local PROTECT_PATTERNS = {
 }
 
 -- Tables de recherche (reconstruites par RebuildLookup)
--- Ce sont des dictionnaires : exact["LFM"] = "Looking For More".
+-- Ce sont des dictionnaires : exact["LFM"] = "Looking for more".
 -- Chercher une clé dans une table est quasi instantané, bien plus rapide que
 -- parcourir les ~170 acronymes pour chaque mot de chaque message.
 local exact   = {} -- casse exacte ou MAJUSCULES -> signification
@@ -145,7 +145,7 @@ end
 -- Construit le texte qui remplace un acronyme, selon le mode d'affichage
 -- et la couleur choisis dans les réglages.
 -- original  : l'acronyme tel qu'écrit dans le message ("lfm")
--- expansion : sa signification ("Looking For More")
+-- expansion : sa signification ("Looking for more")
 local function Format(original, expansion)
     local db = ns.db
 
@@ -159,13 +159,13 @@ local function Format(original, expansion)
     end
 
     if db.mode == "append" then
-        return original .. " " .. Colorize("(" .. expansion .. ")")   -- "lfm (Looking For More)"
+        return original .. " " .. Colorize("(" .. expansion .. ")")   -- "lfm (Looking for more)"
     elseif db.mode == "brackets" then
-        return original .. " " .. Colorize("[" .. expansion .. "]")   -- "lfm [Looking For More]"
+        return original .. " " .. Colorize("[" .. expansion .. "]")   -- "lfm [Looking for more]"
     elseif db.mode == "reverse" then
         -- Ici c'est l'inverse : la traduction reste en couleur normale, et
         -- c'est l'acronyme entre parenthèses qui est coloré.
-        return expansion .. " " .. Colorize("(" .. original .. ")")   -- "Looking For More (lfm)"
+        return expansion .. " " .. Colorize("(" .. original .. ")")   -- "Looking for more (lfm)"
     end
     return Colorize(expansion) -- "replace"
 end

@@ -6,7 +6,7 @@
 
 ```
 [Guild] Bob: LFM HC, need DPS, PST
-→ [Guild] Bob: LFM (Looking For More) HC (Heroic), need DPS (Damage Per Second), PST (Please Send Tell)
+→ [Guild] Bob: LFM (Looking for more) HC (Heroic), need DPS (Damage per second), PST (Please send tell)
 ```
 
 Made for the **WoW Forever** server.
@@ -16,10 +16,10 @@ Made for the **WoW Forever** server.
 - **166 common WoW acronyms** — LFM, BiS, AoE, CD, OOM, WTS, GG, BRB…
 - **Meanings in English or French** — automatic (client language) or forced
 - **4 display modes**
-  - `LFM (Looking For More)`
-  - `LFM [Looking For More]`
-  - `Looking For More (LFM)` (the acronym is colored)
-  - `Looking For More` (translation only)
+  - `LFM (Looking for more)`
+  - `LFM [Looking for more]`
+  - `Looking for more (LFM)` (the acronym is colored)
+  - `Looking for more` (translation only)
 - **Colored text** — the added part (translation or acronym, parentheses and brackets included) can be colored; pick any color with the color picker
 - **Choose which chats are translated**
   - Channels (General, Trade, custom channels, communities)
