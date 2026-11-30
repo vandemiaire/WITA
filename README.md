@@ -28,7 +28,7 @@ WITA/                        Dossier de l'addon (à placer dans Interface/AddOns
 Options du jeu > **AddOns** > **WITA**, ou `/wita`.
 
 - Général : activer, colorer (carré de couleur cliquable pour choisir la teinte)
-- Affichage (liste déroulante) : `LFM (Looking for more)`, `LFM [Looking for more]`, `Looking for more (LFM)` ou `Looking for more`
+- Affichage (liste déroulante) : `LFM (Looking for more)`, `LFM [Looking for more]`, `LFM « Looking for more »`, `Looking for more (LFM)` ou `Looking for more`
 - Langue : automatique, français, anglais
 - Canaux traités :
   - **Canaux** : Général, Commerce, canaux perso, communautés

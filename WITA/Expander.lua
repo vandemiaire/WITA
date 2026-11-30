@@ -223,7 +223,7 @@ local function Format(original, expansion, atStart)
     -- Quand la traduction prend la place de l'acronyme dans la phrase
     -- (modes "reverse" et "replace"), on enlève sa majuscule en milieu de
     -- phrase : "need dégâts par seconde" plutôt que "need Dégâts par
-    -- seconde". Entre parenthèses ou crochets (autres modes), elle est
+    -- seconde". Entre parenthèses, crochets ou guillemets (autres modes), elle est
     -- gardée. "decap[expansion] or expansion" : la version en minuscule si
     -- elle existe, sinon le texte d'origine (noms propres).
     if not atStart and (db.mode == "reverse" or db.mode == "replace") then
@@ -243,6 +243,10 @@ local function Format(original, expansion, atStart)
         return original .. " " .. Colorize("(" .. expansion .. ")")   -- "lfm (Looking for more)"
     elseif db.mode == "brackets" then
         return original .. " " .. Colorize("[" .. expansion .. "]")   -- "lfm [Looking for more]"
+    elseif db.mode == "quotes" then
+        -- Guillemets français, avec une espace à l'intérieur comme le veut
+        -- la typographie française. Ils sont colorés avec la traduction.
+        return original .. " " .. Colorize("« " .. expansion .. " »")  -- "lfm « Looking for more »"
     elseif db.mode == "reverse" then
         -- Ici c'est l'inverse : la traduction reste en couleur normale, et
         -- c'est l'acronyme entre parenthèses qui est coloré.

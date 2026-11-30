@@ -47,7 +47,8 @@ ns.DEFAULTS = {
 ns.DISPLAY_MODES = {
     { value = "append",   label = ns.L["Acronym + (translation)"], example = function(acr, text) return acr .. " (" .. text .. ")" end },
     { value = "brackets", label = ns.L["Acronym + [translation]"], example = function(acr, text) return acr .. " [" .. text .. "]" end },
-    { value = "reverse",  label = ns.L["Translation + (acronym)"], example = function(acr, text) return text .. " (" .. acr .. ")" end },
+    { value = "quotes",   label = ns.L["Acronym + « translation »"], example = function(acr, text) return acr .. " « " .. text .. " »" end },
+    { value = "reverse", label = ns.L["Translation + (acronym)"], example = function(acr, text) return text .. " (" .. acr .. ")" end },
     { value = "replace",  label = ns.L["Translation only"],        example = function(acr, text) return text end },
 }
 

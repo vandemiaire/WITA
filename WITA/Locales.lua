@@ -51,7 +51,8 @@ if locale == "frFR" then
     -- Core.lua (modes d'affichage)
     L["Acronym + (translation)"] = "Acronyme + (traduction)"
     L["Acronym + [translation]"] = "Acronyme + [traduction]"
-    L["Translation + (acronym)"] = "Traduction + (acronyme)"
+    L["Acronym + « translation »"] = "Acronyme + « traduction »"
+    L["Translation + (acronym)"] ="Traduction + (acronyme)"
     L["Translation only"] = "Traduction seule"
 
     -- ChatFilter.lua (groupes de canaux)
