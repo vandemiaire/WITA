@@ -3,7 +3,7 @@
 ## Notes: Replaces acronyms in chat with their full meaning.
 ## Notes-frFR: Remplace les acronymes du chat par leur signification complète.
 ## Author: Vandemiaire
-## X-Category: ?
+## X-Category: Chat
 ## X-Flavor: Forever
 ## X-Curse-Project-ID: 0
 ## Version: 0.2.0
