@@ -4,7 +4,7 @@ Addon World of Warcraft pour le serveur **WoW Forever** (`## Interface: 16001`) 
 
 ```
 [Guilde] Bob: LFM HC, need DPS, PST
-→ [Guilde] Bob: Recherche de joueurs supplémentaires Héroïque, need Dégâts par seconde, Contacte-moi en privé
+→ [Guilde] Bob: Recherche de joueurs supplémentaires héroïque, need dégâts par seconde, contacte-moi en privé
 ```
 
 ## Structure

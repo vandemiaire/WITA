@@ -40,12 +40,15 @@ ns.DEFAULTS = {
 -- C'est une liste (table indexée 1, 2, 3...) de petites tables :
 --   value   : ce qui est enregistré dans la sauvegarde
 --   label   : le nom affiché, traduit via ns.L (voir Locales.lua)
---   example : un aperçu affiché en gris à côté du nom
+--   example : une fonction qui construit l'aperçu affiché en gris à côté du
+--             nom, à partir d'un acronyme et de sa signification (voir
+--             ns:GetModeExample plus bas). C'est une fonction et non un texte
+--             fixe pour que l'aperçu suive la langue des significations.
 ns.DISPLAY_MODES = {
-    { value = "append",   label = ns.L["Acronym + (translation)"], example = "LFM (Looking for more)" },
-    { value = "brackets", label = ns.L["Acronym + [translation]"], example = "LFM [Looking for more]" },
-    { value = "reverse",  label = ns.L["Translation + (acronym)"], example = "Looking for more (LFM)" },
-    { value = "replace",  label = ns.L["Translation only"],        example = "Looking for more" },
+    { value = "append",   label = ns.L["Acronym + (translation)"], example = function(acr, text) return acr .. " (" .. text .. ")" end },
+    { value = "brackets", label = ns.L["Acronym + [translation]"], example = function(acr, text) return acr .. " [" .. text .. "]" end },
+    { value = "reverse",  label = ns.L["Translation + (acronym)"], example = function(acr, text) return text .. " (" .. acr .. ")" end },
+    { value = "replace",  label = ns.L["Translation only"],        example = function(acr, text) return text end },
 }
 
 -- Renvoie la description d'un mode à partir de sa valeur ("append"...).
@@ -58,6 +61,20 @@ function ns:GetDisplayMode(value)
         if mode.value == value then return mode end
     end
     -- Pas trouvé : la fonction se termine sans "return", elle renvoie donc nil.
+end
+
+-- Acronyme utilisé pour les aperçus des modes d'affichage : court, pour que
+-- la liste déroulante reste lisible ("GG (Bien joué)").
+local EXAMPLE_ACRONYM = "GG"
+
+-- Aperçu d'un mode, dans la langue des significations choisie :
+-- "GG (Bien joué)" en français, "GG (Good game)" en anglais.
+-- La signification est lue dans le dictionnaire (ns:GetMeaning, Expander.lua),
+-- qui est déjà reconstruit dans la bonne langue. Le "or" sert de secours si
+-- le dictionnaire n'est pas encore prêt.
+function ns:GetModeExample(mode)
+    local meaning = self:GetMeaning(EXAMPLE_ACRONYM) or "Good game"
+    return mode.example(EXAMPLE_ACRONYM, meaning)
 end
 
 -- Affiche un message dans le chat, précédé de "WITA:" en bleu.

@@ -210,8 +210,11 @@ local function CreateColorSwatch(parent, label, tooltip, getter, setter, isEnabl
 end
 
 -- Texte d'un mode dans la liste déroulante : son nom, puis l'exemple en gris.
+-- L'exemple est recalculé à chaque fois : quand on change la langue des
+-- significations, le rafraîchissement de la page (Changed) met donc aussi
+-- la liste à jour.
 local function ModeText(mode)
-    return mode.label .. "  |cff888888" .. mode.example .. "|r"
+    return mode.label .. "  |cff888888" .. ns:GetModeExample(mode) .. "|r"
 end
 
 local function SetMode(value)

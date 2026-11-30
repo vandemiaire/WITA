@@ -27,6 +27,12 @@ local WORD_START   = "%f[" .. WORD_CHARS .. "]"  -- position de début de mot
 local WORD_END     = "%f[^" .. WORD_CHARS .. "]" -- position de fin de mot
 -- (".." est l'opérateur de concaténation de texte en Lua.)
 
+-- Même chose que WORD_PATTERN, mais avec deux "captures" (les parenthèses) :
+--   ()      capture la POSITION du mot dans le message (un nombre)
+--   (...)   capture le mot lui-même
+-- La position sert à savoir si le mot est en début de phrase.
+local WORD_CAPTURE = "()(" .. WORD_PATTERN .. ")"
+
 -- Séquences à ne jamais modifier (liens, couleurs, icônes, URLs...).
 -- WoW insère dans les messages des codes commençant par "|" : sans cette
 -- protection, on risquerait par exemple de remplacer un mot à l'intérieur
@@ -54,6 +60,11 @@ local PROTECT_PATTERNS = {
 local exact   = {} -- casse exacte ou MAJUSCULES -> signification
 local lower   = {} -- minuscules (hors ambigus) -> signification
 local special = {} -- acronymes contenant de la ponctuation (M+, D/C, R.io...)
+-- Version "milieu de phrase" des significations, avec une minuscule au début :
+-- decap["Dégâts par seconde"] = "dégâts par seconde".
+-- Absente pour les noms propres ("Temple noir", "Dragonflight"...), qui
+-- gardent toujours leur majuscule.
+local decap   = {}
 
 -- Transforme un acronyme en pattern insensible à la casse :
 -- "M+" devient "[mM]%+". Chaque lettre devient "[minuscule MAJUSCULE]",
@@ -83,13 +94,61 @@ local function MakeSpecialPattern(acr)
     return pattern
 end
 
+-- Une entrée du dictionnaire est-elle un nom propre (extension, raid,
+-- addon, spécialisation...) ? Il n'y a pas de colonne pour ça dans le
+-- dictionnaire, on le devine avec deux indices :
+--   1. même texte en français et en anglais ("Dragonflight", "BigWigs") ;
+--   2. une majuscule ailleurs qu'en première lettre dans la signification
+--      anglaise ("Black Temple", "Raider.IO"), car les noms communs anglais
+--      du dictionnaire sont écrits en minuscules sauf la première lettre.
+-- en:sub(2) est le texte sans sa première lettre ; %u = une majuscule.
+local function IsProperNoun(entry)
+    local fr, en = entry[2], entry[3]
+    return fr == en or en:sub(2):find("%u") ~= nil
+end
+
+-- Met la première lettre en minuscule : "Dégâts par seconde" -> "dégâts...".
+-- Renvoie nil quand il ne faut pas y toucher.
+-- string.lower ne connaît que les lettres sans accent. Pour les lettres
+-- accentuées (À, É, Ç...), codées en UTF-8 sur deux octets, on s'en occupe
+-- à la main : le premier octet vaut 195, et pour les majuscules le second
+-- est entre 128 et 158 (sauf 151, le signe ×). La minuscule correspondante
+-- a le même premier octet et un second octet plus grand de 32
+-- (À = 195,128 -> à = 195,160). text:byte(1, 2) renvoie les codes des deux
+-- premiers octets ; string.char fait l'inverse.
+local function LowerFirst(text)
+    local b1, b2 = text:byte(1, 2)
+    if b1 == 195 and b2 and b2 >= 128 and b2 <= 158 and b2 ~= 151 then
+        return text:sub(1, 1) .. string.char(b2 + 32) .. text:sub(3)
+    end
+    -- Commence par un sigle en majuscules ("DPS de mêlée") : on n'y touche pas.
+    if text:find("^%u%u") then return nil end
+    -- "^%u" = une majuscule au tout début ; gsub la passe en minuscule.
+    return (text:gsub("^%u", string.lower))
+end
+
+-- L'acronyme commence-t-il une phrase ? "src" est le message, "pos" la
+-- position de l'acronyme. On regarde le dernier caractère (hors espaces)
+-- qui le précède :
+--   aucun          -> début du message, donc début de phrase
+--   . ! ou ?       -> fin de la phrase précédente
+--   autre chose    -> milieu de phrase
+-- "(%S)%s*$" : un caractère non blanc capturé, suivi d'espaces éventuels
+-- jusqu'à la fin ($) du texte.
+local function IsSentenceStart(src, pos)
+    local before = src:sub(1, pos - 1):match("(%S)%s*$")
+    return before == nil or before:find("[%.!%?]") ~= nil
+end
+
 -- Range un acronyme dans la bonne table de recherche.
 local function AddEntry(acr, expansion)
     if acr:find("%p") then
         -- Avec ponctuation : il ne sera pas trouvé par le découpage en mots,
         -- on le cherchera avec son propre pattern.
         -- special[#special + 1] ajoute à la fin de la liste (# = longueur).
-        special[#special + 1] = { acr = acr, expansion = expansion, pattern = MakeSpecialPattern(acr) }
+        -- Le pattern est entouré de captures, comme WORD_CAPTURE : la
+        -- position, puis l'acronyme trouvé.
+        special[#special + 1] = { acr = acr, expansion = expansion, pattern = "()(" .. MakeSpecialPattern(acr) .. ")" }
         return
     end
     -- Casse du dictionnaire ("AoE") et tout en majuscules ("AOE").
@@ -107,13 +166,17 @@ end
 -- (Data/Acronyms.lua). Appelée au démarrage et quand on change de langue.
 function ns:RebuildLookup()
     -- wipe (fourni par WoW) vide une table sans en créer une nouvelle.
-    wipe(exact); wipe(lower); wipe(special)
+    wipe(exact); wipe(lower); wipe(special); wipe(decap)
 
     -- Chaque entrée du dictionnaire est { acronyme, français, anglais } :
     -- la colonne 2 pour le français, la 3 pour l'anglais.
     local column = (self:GetLanguage() == "fr") and 2 or 3
     for _, entry in ipairs(self.Acronyms) do
-        AddEntry(entry[1], entry[column])
+        local expansion = entry[column]
+        AddEntry(entry[1], expansion)
+        if not IsProperNoun(entry) then
+            decap[expansion] = LowerFirst(expansion)
+        end
     end
 
     -- Les plus longs d'abord ("MM+" avant "M+")
@@ -142,12 +205,30 @@ local function Lookup(word)
     end
 end
 
+-- Signification d'un acronyme écrit exactement comme dans le dictionnaire,
+-- dans la langue choisie ("GG" -> "Bien joué"). Utilisé pour les aperçus
+-- des modes d'affichage (Core.lua).
+function ns:GetMeaning(acr)
+    return exact[acr]
+end
+
 -- Construit le texte qui remplace un acronyme, selon le mode d'affichage
 -- et la couleur choisis dans les réglages.
 -- original  : l'acronyme tel qu'écrit dans le message ("lfm")
 -- expansion : sa signification ("Looking for more")
-local function Format(original, expansion)
+-- atStart   : vrai si l'acronyme commence une phrase
+local function Format(original, expansion, atStart)
     local db = ns.db
+
+    -- Quand la traduction prend la place de l'acronyme dans la phrase
+    -- (modes "reverse" et "replace"), on enlève sa majuscule en milieu de
+    -- phrase : "need dégâts par seconde" plutôt que "need Dégâts par
+    -- seconde". Entre parenthèses ou crochets (autres modes), elle est
+    -- gardée. "decap[expansion] or expansion" : la version en minuscule si
+    -- elle existe, sinon le texte d'origine (noms propres).
+    if not atStart and (db.mode == "reverse" or db.mode == "replace") then
+        expansion = decap[expansion] or expansion
+    end
 
     -- Applique la couleur choisie à un morceau de texte (si l'option est
     -- active). Les parenthèses / crochets font partie du texte coloré.
@@ -201,18 +282,23 @@ function ns:Expand(msg)
     -- Étape 2.
     -- Le résultat est protégé pour ne pas être retraité par la passe suivante
     -- (ex. "Raider.IO" contient "IO").
+    -- Grâce aux captures du pattern, la fonction reçoit la position puis
+    -- l'acronyme. La position se rapporte au message AVANT ce gsub : on le
+    -- garde donc de côté dans "src" pour regarder ce qui précède.
     for _, sp in ipairs(special) do
-        msg = msg:gsub(sp.pattern, function(match)
-            return protect(Format(match, sp.expansion))
+        local src = msg
+        msg = src:gsub(sp.pattern, function(pos, match)
+            return protect(Format(match, sp.expansion, IsSentenceStart(src, pos)))
         end)
     end
 
     -- Étape 3. Si la fonction ne renvoie rien (nil), gsub garde le mot tel
     -- quel : seuls les acronymes connus sont remplacés.
-    msg = msg:gsub(WORD_PATTERN, function(word)
+    local src = msg
+    msg = src:gsub(WORD_CAPTURE, function(pos, word)
         local expansion = Lookup(word)
         if expansion then
-            return Format(word, expansion)
+            return Format(word, expansion, IsSentenceStart(src, pos))
         end
     end)
 
