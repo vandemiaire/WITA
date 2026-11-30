@@ -102,18 +102,12 @@ local function MergeDefaults(target, defaults)
     end
 end
 
--- Clés d'anciennes versions, supprimées de la sauvegarde.
-local OBSOLETE_KEYS = { "custom", "disabled" }
-
 -- Charge les réglages enregistrés.
 -- WITA_DB est déclarée dans WITA.toc (## SavedVariables: WITA_DB) : WoW
 -- l'enregistre sur le disque à la déconnexion et la recharge à la connexion.
 -- À la toute première utilisation, elle n'existe pas encore (nil).
 function ns:InitDB()
     WITA_DB = WITA_DB or {}            -- crée une table vide si besoin
-    for _, key in ipairs(OBSOLETE_KEYS) do
-        WITA_DB[key] = nil             -- mettre nil supprime la clé
-    end
     MergeDefaults(WITA_DB, self.DEFAULTS)
     self.db = WITA_DB                  -- raccourci utilisé partout : ns.db
 end
