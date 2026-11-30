@@ -306,7 +306,7 @@ local function BuildContents(panel)
         function(v) ns.db.enabled = v; Changed() end)
     enabled:SetPoint("TOPLEFT", general, "BOTTOMLEFT", -2, -8)
 
-    local color = CreateCheckbox(panel, L["Color replaced text"], L["Shows meanings in a different color."],
+    local color = CreateCheckbox(panel, L["Color added text"], L["Shows the added part (translation or acronym) in a different color."],
         function() return ns.db.color end,
         function(v) ns.db.color = v; Changed() end)
     color:SetPoint("TOPLEFT", enabled, "BOTTOMLEFT", 0, -4)

@@ -36,8 +36,8 @@ if locale == "frFR" then
     L["General"] = "Général"
     L["Enable WITA"] = "Activer WITA"
     L["Turns acronym replacement on or off."] = "Active ou désactive le remplacement des acronymes."
-    L["Color replaced text"] = "Colorer le texte remplacé"
-    L["Shows meanings in a different color."] = "Affiche les significations dans une autre couleur."
+    L["Color added text"] = "Colorer le texte ajouté"
+    L["Shows the added part (translation or acronym) in a different color."] = "Affiche la partie ajoutée (traduction ou acronyme) dans une autre couleur."
     L["Translated text color"] = "Couleur du texte traduit"
     L["Click to choose the color of translations."] = "Cliquer pour choisir la couleur des traductions."
     L["Translation display:"] = "Affichage des traductions :"
@@ -51,6 +51,7 @@ if locale == "frFR" then
     -- Core.lua (modes d'affichage)
     L["Acronym + (translation)"] = "Acronyme + (traduction)"
     L["Acronym + [translation]"] = "Acronyme + [traduction]"
+    L["Translation + (acronym)"] = "Traduction + (acronyme)"
     L["Translation only"] = "Traduction seule"
 
     -- ChatFilter.lua (groupes de canaux)

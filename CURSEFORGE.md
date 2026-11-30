@@ -15,11 +15,12 @@ Made for the **WoW Forever** server.
 
 - **166 common WoW acronyms** — LFM, BiS, AoE, CD, OOM, WTS, GG, BRB…
 - **Meanings in English or French** — automatic (client language) or forced
-- **3 display modes**
+- **4 display modes**
   - `LFM (Looking For More)`
   - `LFM [Looking For More]`
+  - `Looking For More (LFM)` (the acronym is colored)
   - `Looking For More` (translation only)
-- **Colored translations** — pick any color with the color picker (parentheses and brackets included)
+- **Colored text** — the added part (translation or acronym, parentheses and brackets included) can be colored; pick any color with the color picker
 - **Choose which chats are translated**
   - Channels (General, Trade, custom channels, communities)
   - Say / Yell
@@ -64,11 +65,12 @@ Conçu pour le serveur **WoW Forever**.
 
 - **166 acronymes courants de WoW** — LFM, BiS, AoE, CD, OOM, WTS, GG, BRB…
 - **Significations en français ou en anglais** — automatique (langue du client) ou au choix
-- **3 modes d'affichage**
+- **4 modes d'affichage**
   - `LFM (Recherche de joueurs supplémentaires)`
   - `LFM [Recherche de joueurs supplémentaires]`
+  - `Recherche de joueurs supplémentaires (LFM)` (l'acronyme est coloré)
   - `Recherche de joueurs supplémentaires` (traduction seule)
-- **Traductions colorées** — couleur au choix avec le sélecteur (parenthèses et crochets compris)
+- **Texte coloré** — la partie ajoutée (traduction ou acronyme, parenthèses et crochets compris) peut être colorée ; couleur au choix avec le sélecteur
 - **Choix des canaux traduits**
   - Canaux (Général, Commerce, canaux personnalisés, communautés)
   - Dire / Crier

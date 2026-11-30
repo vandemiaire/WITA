@@ -148,20 +148,26 @@ end
 -- expansion : sa signification ("Looking For More")
 local function Format(original, expansion)
     local db = ns.db
-    -- Les parenthèses / crochets font partie du texte coloré
-    local text = expansion
+
+    -- Applique la couleur choisie à un morceau de texte (si l'option est
+    -- active). Les parenthèses / crochets font partie du texte coloré.
+    local function Colorize(text)
+        if db.color then
+            return "|c" .. db.colorHex .. text .. "|r"   -- codage couleur WoW
+        end
+        return text
+    end
+
     if db.mode == "append" then
-        text = "(" .. expansion .. ")"
+        return original .. " " .. Colorize("(" .. expansion .. ")")   -- "lfm (Looking For More)"
     elseif db.mode == "brackets" then
-        text = "[" .. expansion .. "]"
+        return original .. " " .. Colorize("[" .. expansion .. "]")   -- "lfm [Looking For More]"
+    elseif db.mode == "reverse" then
+        -- Ici c'est l'inverse : la traduction reste en couleur normale, et
+        -- c'est l'acronyme entre parenthèses qui est coloré.
+        return expansion .. " " .. Colorize("(" .. original .. ")")   -- "Looking For More (lfm)"
     end
-    if db.color then
-        text = "|c" .. db.colorHex .. text .. "|r"   -- codage couleur WoW
-    end
-    if db.mode == "append" or db.mode == "brackets" then
-        return original .. " " .. text   -- "lfm (Looking For More)"
-    end
-    return text -- "replace"
+    return Colorize(expansion) -- "replace"
 end
 
 --- Remplace les acronymes d'un message par leur signification.

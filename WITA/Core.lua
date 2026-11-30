@@ -44,6 +44,7 @@ ns.DEFAULTS = {
 ns.DISPLAY_MODES = {
     { value = "append",   label = ns.L["Acronym + (translation)"], example = "LFM (Looking For More)" },
     { value = "brackets", label = ns.L["Acronym + [translation]"], example = "LFM [Looking For More]" },
+    { value = "reverse",  label = ns.L["Translation + (acronym)"], example = "Looking For More (LFM)" },
     { value = "replace",  label = ns.L["Translation only"],        example = "Looking For More" },
 }
 
