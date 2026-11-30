@@ -50,7 +50,7 @@ local PROTECT_PATTERNS = {
 -- Tables de recherche (reconstruites par RebuildLookup)
 -- Ce sont des dictionnaires : exact["LFM"] = "Looking for more".
 -- Chercher une clé dans une table est quasi instantané, bien plus rapide que
--- parcourir les ~170 acronymes pour chaque mot de chaque message.
+-- parcourir les ~200 acronymes pour chaque mot de chaque message.
 local exact   = {} -- casse exacte ou MAJUSCULES -> signification
 local lower   = {} -- minuscules (hors ambigus) -> signification
 local special = {} -- acronymes contenant de la ponctuation (M+, D/C, R.io...)

@@ -13,7 +13,7 @@ Made for the **WoW Forever** server.
 
 ## Features
 
-- **166 common WoW acronyms** — LFM, BiS, AoE, CD, OOM, WTS, GG, BRB…
+- **196 common WoW acronyms, English and French** — LFM, BiS, AoE, CD, OOM, WTS, GG, BRB, MDR, JcJ, HdV…
 - **Meanings in English or French** — automatic (client language) or forced
 - **4 display modes**
   - `LFM (Looking for more)`
@@ -63,7 +63,7 @@ Conçu pour le serveur **WoW Forever**.
 
 ## Fonctionnalités
 
-- **166 acronymes courants de WoW** — LFM, BiS, AoE, CD, OOM, WTS, GG, BRB…
+- **196 acronymes courants de WoW, anglais et français** — LFM, BiS, AoE, CD, OOM, WTS, GG, BRB, MDR, JcJ, HdV…
 - **Significations en français ou en anglais** — automatique (langue du client) ou au choix
 - **4 modes d'affichage**
   - `LFM (Recherche de joueurs supplémentaires)`
