@@ -10,7 +10,6 @@ ns.Ambiguous = {
     ["uh"] = true, -- Unholy / interjection
     ["mm"] = true, -- Marksmanship / "mm" (hésitation)
     ["st"] = true, -- Single Target / Saint
-    ["dr"] = true, -- Diminishing Returns / Docteur
     ["pm"] = true, -- Private Message / heure ("3 pm")
     ["ms"] = true, -- Milliseconds / Ms.
     ["bs"] = true, -- Blacksmithing / "bs"
