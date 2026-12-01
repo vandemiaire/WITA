@@ -55,8 +55,7 @@ if locale == "frFR" then
     L["Acronym + [translation]"] = "Acronyme + [traduction]"
     L["Acronym + « translation »"] = "Acronyme + « traduction »"
     L["Translation + (acronym)"] ="Traduction + (acronyme)"
-    L["Translation only (colored)"] = "Traduction seule (colorée)"
-    L["Translation only (uncolored)"] = "Traduction seule (non colorée)"
+    L["Translation only"] = "Traduction seule"
 
     -- ChatFilter.lua (groupes de canaux)
     L["Channels"] = "Canaux"

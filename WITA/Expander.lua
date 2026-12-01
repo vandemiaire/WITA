@@ -229,12 +229,12 @@ local function Format(original, expansion, atStart)
     local db = ns.db
 
     -- Quand la traduction prend la place de l'acronyme dans la phrase
-    -- (modes "reverse", "replace" et "replacePlain"), on enlève sa majuscule
-    -- en milieu de phrase : "need dégâts par seconde" plutôt que "need Dégâts
-    -- par seconde". Entre parenthèses, crochets ou guillemets (autres modes),
-    -- elle est gardée. "decap[expansion] or expansion" : la version en
-    -- minuscule si elle existe, sinon le texte d'origine (noms propres).
-    if not atStart and (db.mode == "reverse" or db.mode == "replace" or db.mode == "replacePlain") then
+    -- (modes "reverse" et "replace"), on enlève sa majuscule en milieu de
+    -- phrase : "need dégâts par seconde" plutôt que "need Dégâts par
+    -- seconde". Entre parenthèses, crochets ou guillemets (autres modes), elle est
+    -- gardée. "decap[expansion] or expansion" : la version en minuscule si
+    -- elle existe, sinon le texte d'origine (noms propres).
+    if not atStart and (db.mode == "reverse" or db.mode == "replace") then
         expansion = decap[expansion] or expansion
     end
 
@@ -259,11 +259,8 @@ local function Format(original, expansion, atStart)
         -- Ici c'est l'inverse : la traduction reste en couleur normale, et
         -- c'est l'acronyme entre parenthèses qui est coloré.
         return expansion .. " " .. Colorize("(" .. original .. ")")   -- "Looking for more (lfm)"
-    elseif db.mode == "replacePlain" then
-        -- Traduction seule, jamais colorée, même si l'option couleur est active.
-        return expansion                                               -- "Looking for more"
     end
-    return Colorize(expansion) -- "replace" : traduction seule, colorée si l'option est active
+    return Colorize(expansion) -- "replace"
 end
 
 --- Remplace les acronymes d'un message par leur signification.
