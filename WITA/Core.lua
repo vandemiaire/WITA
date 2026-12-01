@@ -50,7 +50,11 @@ ns.DISPLAY_MODES = {
     { value = "brackets", label = ns.L["Acronym + [translation]"], example = function(acr, text) return acr .. " [" .. text .. "]" end },
     { value = "quotes",   label = ns.L["Acronym + « translation »"], example = function(acr, text) return acr .. " « " .. text .. " »" end },
     { value = "reverse", label = ns.L["Translation + (acronym)"], example = function(acr, text) return text .. " (" .. acr .. ")" end },
-    { value = "replace",  label = ns.L["Translation only"],        example = function(acr, text) return text end },
+    -- Deux variantes de « Traduction seule » : la valeur "replace" (colorée)
+    -- est gardée telle quelle pour que les réglages déjà enregistrés restent
+    -- valables ; "replacePlain" n'applique jamais la couleur.
+    { value = "replace",      label = ns.L["Translation only (colored)"],   example = function(acr, text) return text end },
+    { value = "replacePlain", label = ns.L["Translation only (uncolored)"], example = function(acr, text) return text end },
 }
 
 -- Renvoie la description d'un mode à partir de sa valeur ("append"...).

@@ -15,12 +15,12 @@ Made for the **WoW Forever** server.
 
 - **192 common WoW acronyms, English and French** — LFM, BiS, AoE, CD, OOM, WTS, GG, BRB, MDR, JcJ, HdV…
 - **Meanings in English or French** — automatic (client language) or forced
-- **5 display modes**
+- **6 display modes**
   - `LFM (Looking for more)`
   - `LFM [Looking for more]`
   - `LFM « Looking for more »`
   - `Looking for more (LFM)` (the acronym is colored)
-  - `Looking for more` (translation only)
+  - `Looking for more` (translation only, colored or not)
 - **Colored text** — the added part (translation or acronym, parentheses, brackets and quotes included) can be colored; pick any color with the color picker
 - **Short texts** — optionally use a shorter meaning when one exists (`WTS` → `Sell` instead of `Want to sell`)
 - **Choose which chats are translated**
@@ -67,12 +67,12 @@ Conçu pour le serveur **WoW Forever**.
 
 - **192 acronymes courants de WoW, anglais et français** — LFM, BiS, AoE, CD, OOM, WTS, GG, BRB, MDR, JcJ, HdV…
 - **Significations en français ou en anglais** — automatique (langue du client) ou au choix
-- **5 modes d'affichage**
+- **6 modes d'affichage**
   - `LFM (Recherche de joueurs en plus)`
   - `LFM [Recherche de joueurs en plus]`
   - `LFM « Recherche de joueurs en plus »`
   - `Recherche de joueurs en plus (LFM)` (l'acronyme est coloré)
-  - `Recherche de joueurs en plus` (traduction seule)
+  - `Recherche de joueurs en plus` (traduction seule, colorée ou non)
 - **Texte coloré** — la partie ajoutée (traduction ou acronyme, parenthèses, crochets et guillemets compris) peut être colorée ; couleur au choix avec le sélecteur
 - **Textes abrégés** — option pour utiliser une signification plus courte quand elle existe (`WTS` → `Vend` au lieu de `Cherche à vendre`)
 - **Choix des canaux traduits**
