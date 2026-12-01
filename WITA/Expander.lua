@@ -168,11 +168,19 @@ function ns:RebuildLookup()
     -- wipe (fourni par WoW) vide une table sans en créer une nouvelle.
     wipe(exact); wipe(lower); wipe(special); wipe(decap)
 
-    -- Chaque entrée du dictionnaire est { acronyme, français, anglais } :
-    -- la colonne 2 pour le français, la 3 pour l'anglais.
-    local column = (self:GetLanguage() == "fr") and 2 or 3
+    -- Chaque entrée du dictionnaire est { acronyme, français, anglais }, plus
+    -- parfois deux colonnes de formes abrégées { ..., français abrégé,
+    -- anglais abrégé } : la colonne 2 (ou 4 en abrégé) pour le français,
+    -- la 3 (ou 5) pour l'anglais.
+    local isFrench = (self:GetLanguage() == "fr")
+    local column = isFrench and 2 or 3
+    local shortColumn = isFrench and 4 or 5
+    local useShort = self.db and self.db.short
     for _, entry in ipairs(self.Acronyms) do
-        local expansion = entry[column]
+        -- "a and b or c" : la forme abrégée si l'option est cochée ET que
+        -- l'entrée en a une, sinon la forme complète. La plupart des entrées
+        -- n'ont pas de forme abrégée : entry[shortColumn] vaut alors nil.
+        local expansion = useShort and entry[shortColumn] or entry[column]
         AddEntry(entry[1], expansion)
         if not IsProperNoun(entry) then
             decap[expansion] = LowerFirst(expansion)

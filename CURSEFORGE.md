@@ -22,6 +22,7 @@ Made for the **WoW Forever** server.
   - `Looking for more (LFM)` (the acronym is colored)
   - `Looking for more` (translation only)
 - **Colored text** — the added part (translation or acronym, parentheses, brackets and quotes included) can be colored; pick any color with the color picker
+- **Short texts** — optionally use a shorter meaning when one exists (`WTS` → `Sell` instead of `Want to sell`)
 - **Choose which chats are translated**
   - Channels (General, Trade, custom channels, communities)
   - Say / Yell
@@ -57,7 +58,7 @@ Settings are saved per account and kept between sessions.
 
 ```
 [Guilde] Bob: LFM HC, need DPS, PST
-→ [Guilde] Bob: LFM (Recherche de joueurs supplémentaires) HC (Héroïque), need DPS (Dégâts par seconde), PST (Contacte-moi en privé)
+→ [Guilde] Bob: LFM (Recherche de joueurs en plus) HC (Héroïque), need DPS (Dégâts par seconde), PST (Contacte-moi en privé)
 ```
 
 Conçu pour le serveur **WoW Forever**.
@@ -67,12 +68,13 @@ Conçu pour le serveur **WoW Forever**.
 - **192 acronymes courants de WoW, anglais et français** — LFM, BiS, AoE, CD, OOM, WTS, GG, BRB, MDR, JcJ, HdV…
 - **Significations en français ou en anglais** — automatique (langue du client) ou au choix
 - **5 modes d'affichage**
-  - `LFM (Recherche de joueurs supplémentaires)`
-  - `LFM [Recherche de joueurs supplémentaires]`
-  - `LFM « Recherche de joueurs supplémentaires »`
-  - `Recherche de joueurs supplémentaires (LFM)` (l'acronyme est coloré)
-  - `Recherche de joueurs supplémentaires` (traduction seule)
+  - `LFM (Recherche de joueurs en plus)`
+  - `LFM [Recherche de joueurs en plus]`
+  - `LFM « Recherche de joueurs en plus »`
+  - `Recherche de joueurs en plus (LFM)` (l'acronyme est coloré)
+  - `Recherche de joueurs en plus` (traduction seule)
 - **Texte coloré** — la partie ajoutée (traduction ou acronyme, parenthèses, crochets et guillemets compris) peut être colorée ; couleur au choix avec le sélecteur
+- **Textes abrégés** — option pour utiliser une signification plus courte quand elle existe (`WTS` → `Vend` au lieu de `Cherche à vendre`)
 - **Choix des canaux traduits**
   - Canaux (Général, Commerce, canaux personnalisés, communautés)
   - Dire / Crier

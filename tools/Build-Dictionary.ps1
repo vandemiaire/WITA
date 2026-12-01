@@ -5,6 +5,9 @@
 .DESCRIPTION
     Format du CSV (UTF-8, séparateur ';', sans en-tête) :
         ACRONYME;Traduction française;English expansion
+    ou, avec les formes abrégées (option "Utiliser les textes abrégés") :
+        ACRONYME;Traduction française;English expansion;Français abrégé;English short
+    Une forme abrégée vide : la forme complète est utilisée à la place.
 
     Usage (depuis la racine du dépôt) :
         powershell -ExecutionPolicy Bypass -File tools\Build-Dictionary.ps1
@@ -30,12 +33,13 @@ foreach ($line in $lines) {
     if ([string]::IsNullOrWhiteSpace($line)) { continue }
 
     $parts = $line.Split(';')
-    if ($parts.Count -ne 3) {
-        Write-Warning "Ligne $lineNo ignoree (3 colonnes attendues) : $line"
+    if ($parts.Count -ne 3 -and $parts.Count -ne 5) {
+        Write-Warning "Ligne $lineNo ignoree (3 ou 5 colonnes attendues) : $line"
         continue
     }
 
-    $acr, $fr, $en = $parts | ForEach-Object { $_.Trim() }
+    $parts = @($parts | ForEach-Object { $_.Trim() })
+    $acr, $fr, $en = $parts[0..2]
     if (-not $acr) { continue }
 
     if ($seen.ContainsKey($acr)) {
@@ -44,13 +48,20 @@ foreach ($line in $lines) {
     }
     $seen[$acr] = $true
 
-    $entries.Add("    { $(ConvertTo-LuaString $acr), $(ConvertTo-LuaString $fr), $(ConvertTo-LuaString $en) },")
+    $fields = @((ConvertTo-LuaString $acr), (ConvertTo-LuaString $fr), (ConvertTo-LuaString $en))
+    if ($parts.Count -eq 5 -and ($parts[3] -or $parts[4])) {
+        # Formes abrégées : une colonne vide devient nil (la forme complète sera utilisée)
+        foreach ($short in $parts[3..4]) {
+            $fields += $(if ($short) { ConvertTo-LuaString $short } else { 'nil' })
+        }
+    }
+    $entries.Add("    { $($fields -join ', ') },")
 }
 
 $header = @(
     '-- FICHIER GENERE AUTOMATIQUEMENT par tools/Build-Dictionary.ps1'
     '-- Source : tools/wow_acronymes.csv - ne pas modifier a la main.'
-    '-- Format : { acronyme, francais, anglais }'
+    '-- Format : { acronyme, francais, anglais [, francais abrege, anglais abrege] }'
     'local _, ns = ...'
     ''
     'ns.Acronyms = {'

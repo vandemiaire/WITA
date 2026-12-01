@@ -322,8 +322,15 @@ local function BuildContents(panel)
         function() return ns.db.color end)
     swatch:SetPoint("LEFT", color.label, "RIGHT", 10, 0)
 
+    -- Changed(true) : la signification de certains acronymes change, il faut
+    -- reconstruire le dictionnaire (comme pour la langue).
+    local short = CreateCheckbox(panel, L["Use short texts"], L["Uses a shorter meaning when one exists (e.g. WTS: \"Sell\" instead of \"Want to sell\")."],
+        function() return ns.db.short end,
+        function(v) ns.db.short = v; Changed(true) end)
+    short:SetPoint("TOPLEFT", color, "BOTTOMLEFT", 0, -4)
+
     local display = CreateModeDropdown(panel)
-    display:SetPoint("TOPLEFT", color, "BOTTOMLEFT", 2, -8)
+    display:SetPoint("TOPLEFT", short, "BOTTOMLEFT", 2, -8)
 
     -- Langue (boutons exclusifs), colonne de droite ---------------------------
     -- Placé au même niveau que "Général", décalé de 320 px vers la droite.

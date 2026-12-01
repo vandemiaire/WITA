@@ -25,6 +25,7 @@ ns.DEFAULTS = {
     enabled  = true,
     mode     = "replace",   -- voir ns.DISPLAY_MODES
     lang     = "auto",      -- "auto" (selon le client), "fr" ou "en"
+    short    = false,       -- utiliser les formes abrégées ("Vend" au lieu de "Cherche à vendre")
     color    = true,        -- colorer le texte remplacé
     colorHex = "ffc0c0c0",  -- couleur AARRGGBB (gris clair)
     channels = {            -- groupes de canaux de chat traités (voir ChatFilter.lua)

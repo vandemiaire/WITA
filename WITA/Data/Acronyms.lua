@@ -1,6 +1,6 @@
 -- FICHIER GENERE AUTOMATIQUEMENT par tools/Build-Dictionary.ps1
 -- Source : tools/wow_acronymes.csv - ne pas modifier a la main.
--- Format : { acronyme, francais, anglais }
+-- Format : { acronyme, francais, anglais [, francais abrege, anglais abrege] }
 local _, ns = ...
 
 ns.Acronyms = {
@@ -18,7 +18,7 @@ ns.Acronyms = {
     { "BB", "Au revoir", "Bye bye" },
     { "BCP", "Beaucoup", "A lot" },
     { "BfA", "Battle for Azeroth", "Battle for Azeroth" },
-    { "BiS", "Meilleur objet par emplacement", "Best in slot" },
+    { "BiS", "Meilleur objet par emplacement", "Best in slot", "Meilleur objet", "Best in slot" },
     { "BM", "Maîtrise des bêtes", "Beast Mastery" },
     { "BoA", "Lié au compte", "Bind on account" },
     { "BoE", "Lié quand équipé", "Bind on equip" },
@@ -100,7 +100,7 @@ ns.Acronyms = {
     { "LF2M", "Recherche deux joueurs", "Looking for two more" },
     { "LFD", "Recherche de donjon", "Looking for dungeon" },
     { "LFG", "Recherche de groupe", "Looking for group" },
-    { "LFM", "Recherche de joueurs supplémentaires", "Looking for more" },
+    { "LFM", "Recherche de joueurs en plus", "Looking for more" },
     { "LFR", "Recherche de raid", "Looking for raid" },
     { "LOL", "Mort de rire", "Laughing out loud" },
     { "LoS", "Ligne de vue", "Line of sight" },
@@ -188,10 +188,10 @@ ns.Acronyms = {
     { "WoD", "Warlords of Draenor", "Warlords of Draenor" },
     { "WotLK", "La Colère du roi-liche", "Wrath of the Lich King" },
     { "WP", "Bien joué", "Well played" },
-    { "WTB", "Cherche à acheter", "Want to buy" },
+    { "WTB", "Cherche à acheter", "Want to buy", "Achète", "Buy" },
     { "WTF", "C'est quoi ce bordel", "What the fuck" },
-    { "WTS", "Cherche à vendre", "Want to sell" },
-    { "WTT", "Cherche à échanger", "Want to trade" },
+    { "WTS", "Cherche à vendre", "Want to sell", "Vend", "Sell" },
+    { "WTT", "Cherche à échanger", "Want to trade", "Echange", "Trade" },
     { "WW", "Marche-vent", "Windwalker" },
     { "XP", "Expérience", "Experience" },
     { "YW", "De rien", "You're Welcome" },

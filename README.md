@@ -4,13 +4,13 @@ Addon World of Warcraft pour le serveur **WoW Forever** (`## Interface: 16001`) 
 
 ```
 [Guilde] Bob: LFM HC, need DPS, PST
-→ [Guilde] Bob: Recherche de joueurs supplémentaires héroïque, need dégâts par seconde, contacte-moi en privé
+→ [Guilde] Bob: Recherche de joueurs en plus héroïque, need dégâts par seconde, contacte-moi en privé
 ```
 
 ## Structure
 
 ```
-tools/wow_acronymes.csv      Source du dictionnaire (ACRONYME;Français;English)
+tools/wow_acronymes.csv      Source du dictionnaire (ACRONYME;Français;English[;Français abrégé;English short])
 tools/Build-Dictionary.ps1   Génère WITA/Data/Acronyms.lua depuis le CSV
 WITA/                        Dossier de l'addon (à placer dans Interface/AddOns)
   WITA.toc
@@ -27,7 +27,7 @@ WITA/                        Dossier de l'addon (à placer dans Interface/AddOns
 
 Options du jeu > **AddOns** > **WITA**, ou `/wita`.
 
-- Général : activer, colorer (carré de couleur cliquable pour choisir la teinte)
+- Général : activer, colorer (carré de couleur cliquable pour choisir la teinte), utiliser les textes abrégés (`WTS` → `Vend` au lieu de `Cherche à vendre`, pour les acronymes qui ont une forme abrégée)
 - Affichage (liste déroulante) : `LFM (Looking for more)`, `LFM [Looking for more]`, `LFM « Looking for more »`, `Looking for more (LFM)` ou `Looking for more`
 - Langue : automatique, français, anglais
 - Canaux traités :
