@@ -191,7 +191,7 @@ ns.Acronyms = {
     { "WTB", "Cherche à acheter", "Want to buy", "Achète", "Buy" },
     { "WTF", "C'est quoi ce bordel", "What the fuck" },
     { "WTS", "Cherche à vendre", "Want to sell", "Vend", "Sell" },
-    { "WTT", "Cherche à échanger", "Want to trade", "Echange", "Trade" },
+    { "WTT", "Cherche à échanger", "Want to trade", "Échange", "Trade" },
     { "WW", "Marche-vent", "Windwalker" },
     { "XP", "Expérience", "Experience" },
     { "YW", "De rien", "You're Welcome" },
