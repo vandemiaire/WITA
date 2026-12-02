@@ -155,6 +155,7 @@ ns.Acronyms = {
     { "RDV", "Rendez-vous", "Meeting point" },
     { "RIO", "Score Raider.IO", "Raider.IO" },
     { "RL", "Chef de raid", "Raid leader" },
+    { "RMT", "Échanges contre de l'argent réel", "Real money trading" },
     { "RNG", "Hasard", "Random number generator" },
     { "ROFL", "Mort de rire", "Rolling on the floor laughing" },
     { "RP", "Jeu de rôle", "Role play" },
