@@ -19,7 +19,7 @@ Made for the **WoW Forever** server.
   - `LFM (Looking for more)`
   - `LFM [Looking for more]`
   - `LFM « Looking for more »`
-  - `Looking for more (LFM)` (the acronym is colored)
+  - `Looking for more (LFM)`
   - `Looking for more` (translation only)
 - **Colored text** — the added part (translation or acronym, parentheses, brackets and quotes included) can be colored; pick any color with the color picker
 - **Choose which chats are translated**
@@ -61,7 +61,7 @@ Conçu pour le serveur **WoW Forever**.
   - `LFM (Recherche de joueurs supplémentaires)`
   - `LFM [Recherche de joueurs supplémentaires]`
   - `LFM « Recherche de joueurs supplémentaires »`
-  - `Recherche de joueurs supplémentaires (LFM)` (l'acronyme est coloré)
+  - `Recherche de joueurs supplémentaires (LFM)`
   - `Recherche de joueurs supplémentaires` (traduction seule)
 - **Texte coloré** — la partie ajoutée (traduction ou acronyme, parenthèses, crochets et guillemets compris) peut être colorée ; couleur au choix avec le sélecteur
 - **Choix des canaux traduits**
