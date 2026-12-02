@@ -8,7 +8,7 @@
 ## X-Curse-Project-ID: 0
 ## Version: 0.2.0
 ## Category: Chat
-## IconTexture: Interface\Icons\INV_Misc_Book_09
+## IconTexture: Interface\AddOns\WITA\wita_logo_64.blp
 ## SavedVariables: WITA_DB
 
 Locales.lua
