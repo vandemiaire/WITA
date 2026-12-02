@@ -39,8 +39,6 @@ if locale == "frFR" then
     L["Color added text"] = "Colorer le texte ajouté"
     L["Shows the added part (translation or acronym) in a different color."] = "Affiche la partie ajoutée (traduction ou acronyme) dans une autre couleur."
     L["Translated text color"] = "Couleur du texte traduit"
-    L["Use short texts"] = "Utiliser les textes abrégés"
-    L["Uses a shorter meaning when one exists (e.g. WTS: \"Sell\" instead of \"Want to sell\")."] = "Utilise une signification plus courte quand elle existe (ex. WTS : « Vend » au lieu de « Cherche à vendre »)."
     L["Click to choose the color of translations."] = "Cliquer pour choisir la couleur des traductions."
     L["Translation display:"] = "Affichage des traductions :"
     L["Meaning language"] = "Langue des significations"
