@@ -30,13 +30,6 @@ Made for the **WoW Forever** server.
   - Party and raid (including leaders, raid warnings, instance and battleground)
 - **Live preview** in the settings page
 
-## Smart detection
-
-- **Whole words only**: `AFK` is translated, `AFKing` is not; `AH` is never found inside `CHAT`.
-- Works in UPPERCASE, lowercase and Capitalized (`LFM`, `lfm`, `Lfm`).
-- Acronyms that are also everyday words (`de`, `ce`, `ah`, `los`, `bow`, `hot`…) are only translated when written in UPPERCASE, so normal English, French and Spanish sentences are left alone.
-- Item and spell links, colors, URLs and raid markers are never modified.
-
 ## Settings
 
 **Options → AddOns → WITA**, or type `/wita`.
@@ -46,8 +39,6 @@ Made for the **WoW Forever** server.
 | `/wita` | Open the settings page |
 | `/wita on` | Enable WITA |
 | `/wita off` | Disable WITA |
-
-Settings are saved per account and kept between sessions.
 
 ---
 
@@ -81,13 +72,6 @@ Conçu pour le serveur **WoW Forever**.
   - Groupe et raid (chefs, avertissements de raid, instance et champ de bataille compris)
 - **Aperçu en direct** dans la page de configuration
 
-## Détection intelligente
-
-- **Mots entiers uniquement** : `AFK` est traduit, `AFKing` non ; `AH` n'est jamais trouvé dans `CHAT`.
-- Fonctionne en MAJUSCULES, minuscules et avec une majuscule initiale (`LFM`, `lfm`, `Lfm`).
-- Les acronymes qui sont aussi des mots courants (`de`, `ce`, `ah`, `los`, `bow`, `hot`…) ne sont traduits qu'en MAJUSCULES : les phrases normales en français, anglais et espagnol ne sont pas touchées.
-- Les liens d'objets et de sorts, les couleurs, les URLs et les marqueurs de raid ne sont jamais modifiés.
-
 ## Configuration
 
 **Options → AddOns → WITA**, ou tapez `/wita`.
@@ -97,5 +81,3 @@ Conçu pour le serveur **WoW Forever**.
 | `/wita` | Ouvre la page de configuration |
 | `/wita on` | Active WITA |
 | `/wita off` | Désactive WITA |
-
-Les réglages sont sauvegardés par compte et conservés entre les sessions.
