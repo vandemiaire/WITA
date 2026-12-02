@@ -5,7 +5,6 @@
 ## Author: Vandemiaire
 ## X-Category: Chat
 ## X-Flavor: Forever
-## X-Curse-Project-ID: 0
 ## Version: 0.2.0
 ## Category: Chat
 ## IconTexture: Interface\AddOns\WITA\wita_logo_64.blp

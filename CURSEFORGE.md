@@ -40,6 +40,10 @@ Made for the **WoW Forever** server.
 | `/wita on` | Enable WITA |
 | `/wita off` | Disable WITA |
 
+## AI disclaimer
+
+The author of this addon has been a professional developer for over 25 years; however, AI was used to speed up and ease development.
+
 ---
 
 # Français
@@ -81,3 +85,7 @@ Conçu pour le serveur **WoW Forever**.
 | `/wita` | Ouvre la page de configuration |
 | `/wita on` | Active WITA |
 | `/wita off` | Désactive WITA |
+
+## Avertissement relatif à l'IA
+
+L'auteur de cet addon est développeur professionnel depuis plus de 25 ans, toutefois l'IA a été utilisée afin d'accélérer et faciliter le développement.
