@@ -1,6 +1,6 @@
 # WITA — What Is This Acronym
 
-*[Français plus bas](#français)*
+>Documentation en français plus bas dans cette page.
 
 **LFM HC, need DPS, PST?** WITA translates the acronyms in your chat into their full meaning, so you never have to wonder what people are talking about again.
 
@@ -8,8 +8,6 @@
 [Guild] Bob: LFM HC, need DPS, PST
 → [Guild] Bob: LFM (Looking for more) HC (Heroic), need DPS (Damage per second), PST (Please send tell)
 ```
-
-Made for the **WoW Forever** server.
 
 ## Features
 
@@ -54,8 +52,6 @@ The author of this addon has been a professional developer for over 25 years; ho
 [Guilde] Bob: LFM HC, need DPS, PST
 → [Guilde] Bob: LFM (Recherche de joueurs supplémentaires) HC (Héroïque), need DPS (Dégâts par seconde), PST (Contacte-moi en privé)
 ```
-
-Conçu pour le serveur **WoW Forever**.
 
 ## Fonctionnalités
 
