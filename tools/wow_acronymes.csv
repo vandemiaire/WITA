@@ -48,6 +48,7 @@ DSL;Désolé;Sorry
 DW;Ne t'inquiète pas;Don't worry
 EHP;Points de vie effectifs;Effective health points
 ETR;Temps restant estimé;Estimated time remaining
+EZ;Facile;Easy
 FC;Porteur de drapeau;Flag carrier
 FPS;Images par seconde;Frames per second
 FYI;Pour information;For your information
@@ -121,6 +122,7 @@ NM;Normal;Normal
 NP;Pas de problème;No problem
 NPC;Personnage non-joueur;Non-player character
 NVM;Laisse tomber;Never mind
+OG;Orgrimmar;Orgrimmar
 OMW;J'arrive;On my way
 OOM;Plus de mana;Out of mana
 OP;Surpuissant;Overpowered
@@ -147,6 +149,7 @@ R.io;Score Raider.IO;Raider.IO
 RBG;Champ de bataille coté;Rated battleground
 RDPS;DPS à distance;Ranged DPS
 RDV;Rendez-vous;Meeting point
+RFK;Razorfen Kraul;Razorfen Kraul
 RIO;Score Raider.IO;Raider.IO
 RL;Chef de raid;Raid leader
 RMT;Échanges contre de l'argent réel;Real money trading
@@ -173,6 +176,7 @@ TW;Distorsion temporelle;Time Warp
 TWW;The War Within;The War Within
 TY;Merci;Thank you
 TYVM;Merci beaucoup;Thank you very much
+UC;Fossoyeuse;Undercity
 UH;Impie;Unholy
 UI;Interface utilisateur;User interface
 VDH;Chasseur de démons vengeance;Vengeance Demon Hunter
