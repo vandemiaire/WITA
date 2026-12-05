@@ -18,5 +18,6 @@ ns.Ambiguous = {
     ["rio"] = true, -- Raider.IO / rivière (espagnol, portugais)
     ["hot"] = true, -- Heal over Time / chaud (anglais)
     ["mop"] = true, -- Mists of Pandaria / serpillière (anglais)
+    ["og"] = true, -- Orgrimmar / argot « og » (original)
     ["cd"] = true, -- Cooldown / « cd » écrit en minuscules hors contexte (disque, abréviation...)
 }
